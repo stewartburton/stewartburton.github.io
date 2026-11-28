@@ -4,7 +4,7 @@ category: "product"
 status: "Live · iOS + Android"
 order: 1
 role: "Solo founder, designer, and engineer"
-summary: "A cross-brand smart catalog for the toolbox - snap a photo, Fettle identifies the tool, remembers where it lives, and matches batteries across Milwaukee, DeWalt, Makita, Bosch and more."
+summary: "A tool inventory app for iOS and Android. AI identifies tools from photos, and Ask your toolbox answers plain-English questions using the tools you actually own."
 stack: ["Cloudflare Workers", "Hono", "D1", "R2", "Claude Vision", "Expo/React Native"]
 liveUrl: "https://fettle.tools"
 repoUrl: null
@@ -14,6 +14,8 @@ why: "Consumer inventory apps rarely survive contact with a real toolbox - too m
 ## What it is
 
 A private, cross-brand smart catalog for the modern toolbox. Photograph a tool and Fettle identifies it, catalogues it, remembers where it's stored, and tells you which batteries fit which tools across the major cordless platforms - so a Milwaukee pack doesn't get bought for a DeWalt drill by mistake.
+
+Ask your toolbox answers questions such as “Do I have what I need to hang a shelf?” using the owner’s catalogued tools. Fettle also compares a job’s kit list with that inventory to show what’s missing before work starts. Full job-kit matching is a Pro feature.
 
 ## How it works
 
