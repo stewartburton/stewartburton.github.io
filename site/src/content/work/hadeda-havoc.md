@@ -1,14 +1,14 @@
 ---
 title: "Hadeda Havoc"
 category: "product"
-status: "Live · iOS App Store · paid"
+status: "Live · iOS + Android"
 order: 2
 role: "Solo builder (Claude-Code-planned, agent-built)"
 summary: "A one-tap arcade flyer starring South Africa's most beloved noisy bird - flap a hadeda through Table Mountain, jacaranda-lined Pretoria streets and Highveld thunderstorms, dodging power lines and minibus taxis for snacks and score."
 stack: ["Expo", "React Native", "EAS Build", "Playwright (e2e)", "Cloudflare Workers"]
 liveUrl: "https://hadeda-havoc.stewartb.workers.dev"
 repoUrl: null
-why: "Shipping a paid iOS game from a Windows PC, with no Mac anywhere in the pipeline, is its own kind of production exercise - EAS Build handles the platform, but the audio resilience, difficulty tuning and OTA update discipline are the same craft as any shipped product."
+why: "Shipping an iOS game from a Windows PC, with no Mac anywhere in the pipeline, is its own kind of production exercise - EAS Build handles the platform, but the audio resilience, difficulty tuning and OTA update discipline are the same craft as any shipped product."
 ---
 
 ## What it is
@@ -34,4 +34,4 @@ flowchart LR
 
 ## Status
 
-Live and approved on the [App Store](https://apps.apple.com/app/hadeda-havoc/id6777222298), paid (no ads, no IAP, no accounts). The marketing homepage at [hadeda-havoc.stewartb.workers.dev](https://hadeda-havoc.stewartb.workers.dev) was rebuilt the same day the app went live - hero, features, a six-city gallery, and a real interactive "hear the screech" moment.
+Available on the [App Store](https://apps.apple.com/za/app/hadeda-havoc/id6777222298) and [Google Play](https://play.google.com/store/apps/details?id=com.stewartburton.hadeda).

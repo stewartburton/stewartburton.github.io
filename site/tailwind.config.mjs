@@ -18,7 +18,7 @@ export default {
           primary: '#f5f5f5',
           body: '#d4d4d4',
           secondary: '#a3a3a3',
-          tertiary: '#737373',
+          tertiary: '#a3a3a3',
         },
         accent: {
           DEFAULT: '#5eead4',
