@@ -73,3 +73,24 @@
     @apply mt-4;
   }
 }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 4px;
+}
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip:focus {
+  position: fixed;
+  inset: .75rem auto auto .75rem;
+  z-index: 20;
+  padding: .7rem 1rem;
+  color: #0a0a0a;
+  background: #5eead4;
+}
+footer a { display: inline-flex; align-items: center; min-height: 44px; }

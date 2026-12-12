@@ -1,316 +1,141 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import SectionLabel from '../components/SectionLabel.astro';
-import StackChips from '../components/StackChips.astro';
-import SpeakingCard from '../components/SpeakingCard.astro';
 import Endorsement from '../components/Endorsement.astro';
 import speaking from '../data/speaking.json';
 import endorsements from '../data/endorsements.json';
 
 const prEndorsement = endorsements['ai-pr-reviews-azure-devops'];
-
-const allWork = await getCollection('work');
-const productEntries = allWork.filter((e) => e.data.category === 'product');
-const productCount = productEntries.length;
-const liveCount = productEntries.filter((e) => e.data.status.startsWith('Live')).length;
-
-const pillars = [
+const review = '/work/ai-pr-reviews-azure-devops';
+const cases = [
   {
-    n: '01',
-    title: 'AI-assisted code review at enterprise scale',
-    body:
-      'Designed and rolled out AI PR reviews across Azure DevOps and GitHub Copilot. Schema-validated model output, severity gating, advisory-to-enforced rollout, kill-switch controls, and per-review cost telemetry.',
-    outcome: 'Hundreds of production repositories · thousands of reviews per month',
-    href: '/work/ai-pr-reviews-azure-devops',
-    lead: true,
+    area: 'AI product',
+    title: 'Fettle',
+    body: 'I shipped an iOS and Android app that identifies tools from photos. Ask it what you need for a job and it checks the tools you already own.',
+    href: '/work/fettle',
   },
   {
-    n: '02',
-    title: 'AI tooling for DevOps support',
-    body:
-      'A unified support toolkit (CLI + REST API), a VS Code chat participant, an Atlassian assistant, JIRA task and epic automation, and a Kafka AI deployment workflow. Brings runbooks, deployment status, logs, and platform actions into the developer workspace with safe two-step flows.',
+    area: 'Rollout monitoring',
+    title: 'Review adoption and cost',
+    body: 'I tracked adoption, cost per review and findings by severity in Grafana. Teams could see how the rollout was progressing across repositories.',
+    href: '/work/pr-review-management-reporting',
+  },
+  {
+    area: 'Platform',
+    title: 'DevOps support toolkit',
+    body: 'I brought diagnostics and runbook search into one CLI and API. Engineers can preview a clean-up before applying changes.',
     href: '/work/devops-support-toolkit',
   },
-  {
-    n: '03',
-    title: 'AI platform engineering, GenAIOps & unattended automation',
-    body:
-      'Local model serving, model routing, RAG, agent guardrails, evaluation, observability, and cost-aware AI infrastructure. Quantized LLMs, voice, and retrieval run as daily infrastructure alongside unattended browser + vision automation and enterprise migration tooling.',
-    href: '/lab',
-  },
-  {
-    n: '04',
-    title: 'AI products, shipped solo',
-    body:
-      'Hadeda Havoc, Fettle, izwi, PowerMeter, ShotKit - consumer products built solo: a paid iOS game on the App Store, apps on iOS and Android, and live web apps. End-to-end ownership: edge architecture, frontend, mobile, and the production hardening that takes a demo to a live app.',
-    href: '/smaller-things',
-  },
 ];
-
-const featured = {
-  lead: {
-    title: 'AI pull request reviews on Azure DevOps',
-    body:
-      'A schema-validated, severity-gated PR reviewer that ships through build pipelines with kill-switch controls and per-review cost telemetry. Rolled out from advisory to enforced across an estate of hundreds of production repositories.',
-    stack: ['Python', 'Azure DevOps APIs', 'LLM API', 'JSON Schema', 'Branch policies'],
-    href: '/work/ai-pr-reviews-azure-devops',
-    indicator: 'enterprise',
-  },
-  stacked: [
-    {
-      title: 'DevOps support toolkit',
-      body: 'CLI + REST API unifying health checks, deployment diagnostics, runbook search, and dry-run-first cleanup workflows.',
-      href: '/work/devops-support-toolkit',
-    },
-    {
-      title: 'ADO → GitHub migration platform',
-      body: 'Public, enterprise-scale migration tooling. Source freezing, parity proofs, and retryable batches.',
-      href: '/work/migration-platform',
-    },
-  ],
-};
 ---
 
-<Base title="Home" current="home">
-  <!-- Hero -->
-  <section class="border-b border-hairline border-border-subtle">
-    <div class="mx-auto max-w-page px-8 py-section grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-      <div>
-      <SectionLabel label="who" />
-      <h1 class="mt-6 text-hero text-text-primary max-w-hero">
-        Applied AI engineer building <span class="text-accent">practical AI systems</span> for software teams.
-      </h1>
-      <p class="mt-6 max-w-prose text-body-lead text-text-body">
-        I build and operationalise AI-powered internal tools, developer productivity systems and platform automations, bringing GenAIOps practices to generative AI systems that need to run reliably in production.
-      </p>
-
-      <div class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-text-secondary">
-        <span class="font-mono text-mono-meta uppercase tracking-wide">Cape Town, South Africa</span>
-        <span class="text-accent" aria-hidden="true">→</span>
-        <span class="font-mono text-mono-meta uppercase tracking-wide">SA, hybrid, or fully remote</span>
-        <span class="text-accent" aria-hidden="true">→</span>
-        <span class="font-mono text-mono-meta uppercase tracking-wide">UK / Europe timezone-friendly · British passport</span>
+<Base title="Home" current="home" canonical="/"
+  description="Stewart Burton, applied AI engineer in Cape Town. Explore production code review, AI platform tooling and mobile products shipped on iOS and Android.">
+  <section class="intro frame" aria-labelledby="role">
+    <div class="identity">
+      <p class="eyeline">Stewart Burton</p>
+      <h1 id="role">Applied AI <span>engineer</span></h1>
+    </div>
+    <img class="portrait" src="/assets/headshot.jpg" width="1000" height="750" fetchpriority="high"
+      alt="Stewart Burton in Cape Town with Table Mountain in the background" />
+    <div class="story">
+      <p class="lead">I rolled out AI code review across hundreds of repositories. I tested the severity rules in advisory mode before enabling merge checks for serious findings.</p>
+      <div class="actions">
+        <a class="primary" href={review}>Code review case study <span aria-hidden="true">→</span></a>
+        <a class="secondary" href="/resume/Stewart_Burton_AI_DevOps_Engineer_Resume.pdf" download>CV (PDF) <span aria-hidden="true">↓</span></a>
       </div>
-
-      <div class="mt-10 flex flex-wrap items-center gap-3">
-        <a
-          href="/work"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-chip bg-accent text-accent-on-dark font-mono text-mono-label uppercase tracking-wider hover:opacity-90 transition-opacity"
-        >
-          See the work
-          <span aria-hidden="true">→</span>
-        </a>
-        <a
-          href="/contact"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-chip border border-hairline border-border-strong text-text-primary font-mono text-mono-label uppercase tracking-wider hover:border-accent hover:text-accent transition-colors"
-        >
-          Get in touch
-        </a>
-      </div>
-      </div>
-      <img
-        src="/assets/headshot.jpg"
-        alt="Stewart Burton in Cape Town, with Table Mountain in the background"
-        width="1000"
-        height="750"
-        class="w-40 h-40 lg:w-72 lg:h-72 rounded-full object-cover [object-position:72%_35%] border border-hairline border-border-subtle"
-      />
+      <p class="availability">Cape Town · Hybrid or remote<br />Open to permanent applied AI, platform and AI product engineering roles.</p>
     </div>
   </section>
 
-  <!-- What I build -->
-  <section>
-    <div class="mx-auto max-w-page px-8 py-section">
-      <div class="flex items-end justify-between gap-6 flex-wrap">
-        <div>
-          <SectionLabel label="what i build" />
-          <h2 class="mt-4 text-h2 text-text-primary">Four pillars.</h2>
-        </div>
-        <span class="font-mono text-mono-label uppercase tracking-wider text-text-tertiary">
-          four pillars / 01–04
-        </span>
-      </div>
-
-      <!-- Lead pillar -->
-      <article class="card-elevated p-8 mt-10 grid md:grid-cols-[auto_1fr] gap-x-10 gap-y-4">
-        <span class="font-mono text-mono-label uppercase tracking-wider text-accent">{pillars[0].n}</span>
-        <div>
-          <h3 class="text-card-lead text-text-primary">{pillars[0].title}</h3>
-          <p class="mt-3 text-body text-text-body max-w-prose">{pillars[0].body}</p>
-          <div class="mt-5 flex items-center gap-2">
-            <span class="text-accent" aria-hidden="true">↳</span>
-            <span class="font-mono text-mono-meta uppercase tracking-wide text-text-secondary">{pillars[0].outcome}</span>
-          </div>
-          <a
-            href={pillars[0].href}
-            class="inline-flex items-center gap-2 mt-6 font-mono text-mono-label uppercase tracking-wider text-text-primary hover:text-accent transition-colors"
-          >
-            Read case study <span class="text-accent" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- Three-up pillar grid -->
-      <div class="mt-3 grid gap-3 md:grid-cols-3">
-        {pillars.slice(1).map((p) => (
-          <a href={p.href} class="card p-6 group hover:border-border transition-colors">
-            <span class="font-mono text-mono-label uppercase tracking-wider text-accent">{p.n}</span>
-            <h3 class="mt-4 text-card text-text-primary">{p.title}</h3>
-            <p class="mt-3 text-card-body text-text-secondary">{p.body}</p>
-            <span class="inline-flex items-center gap-2 mt-5 font-mono text-mono-meta uppercase tracking-wide text-text-tertiary group-hover:text-accent transition-colors">
-              read more <span aria-hidden="true">↳</span>
-            </span>
-          </a>
-        ))}
-      </div>
+  <section class="work frame" aria-labelledby="selected">
+    <div class="heading">
+      <h2 id="selected">Selected work</h2>
+      <a class="more" href="/work">All work <span aria-hidden="true">→</span></a>
     </div>
-  </section>
-
-  <div class="mx-auto max-w-page px-8 section-divider"></div>
-
-  <!-- Featured work -->
-  <section>
-    <div class="mx-auto max-w-page px-8 py-section">
-      <div class="flex items-end justify-between gap-6 flex-wrap">
-        <div>
-          <SectionLabel label="featured work" />
-          <h2 class="mt-4 text-h2 text-text-primary">Selected case studies.</h2>
-        </div>
-        <a href="/work" class="font-mono text-mono-label uppercase tracking-wider text-text-tertiary hover:text-accent transition-colors">
-          04 / 16 <span aria-hidden="true">→</span>
+    <div class="cases">
+      {cases.map(({ area, title, body, href }) => (
+        <a href={href}>
+          <p class="eyeline">{area}</p>
+          <h3>{title} <span aria-hidden="true">↗</span></h3>
+          <p class="abstract">{body}</p>
         </a>
-      </div>
-
-      <div class="mt-10 grid gap-3 md:grid-cols-[1.6fr_1fr]">
-        <!-- Wide elevated lead -->
-        <a href={featured.lead.href} class="card-elevated p-8 group flex flex-col justify-between">
-          <div>
-            <span class="font-mono text-mono-label uppercase tracking-wider text-accent">{featured.lead.indicator}</span>
-            <h3 class="mt-4 text-card-lead text-text-primary">{featured.lead.title}</h3>
-            <p class="mt-3 text-card-body text-text-secondary max-w-prose">{featured.lead.body}</p>
-          </div>
-          <div class="mt-8">
-            <StackChips items={featured.lead.stack} />
-            <span class="inline-flex items-center gap-2 mt-6 font-mono text-mono-label uppercase tracking-wider text-text-primary group-hover:text-accent transition-colors">
-              read case study <span class="text-accent" aria-hidden="true">→</span>
-            </span>
-          </div>
-        </a>
-
-        <!-- Stacked column -->
-        <div class="grid gap-3 md:grid-rows-2">
-          {featured.stacked.map((s) => (
-            <a href={s.href} class="card p-6 group flex flex-col justify-between">
-              <div>
-                <h3 class="text-card text-text-primary">{s.title}</h3>
-                <p class="mt-3 text-card-body text-text-secondary">{s.body}</p>
-              </div>
-              <span class="inline-flex items-center gap-2 mt-5 font-mono text-mono-meta uppercase tracking-wide text-text-tertiary group-hover:text-accent transition-colors">
-                read more <span aria-hidden="true">↳</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-
+      ))}
     </div>
   </section>
 
-  <div class="mx-auto max-w-page px-8 section-divider"></div>
-
-  <!-- Endorsement pull-quote -->
-  <section>
-    <div class="mx-auto max-w-page px-8 py-section">
-      <Endorsement
-        variant="pull"
-        quotes={prEndorsement.quotes}
-        pullQuote={prEndorsement.pullQuote}
-        attribution={prEndorsement.attribution}
-        href="/work/ai-pr-reviews-azure-devops"
-      />
+  <section class="detail frame" aria-label="Engineering background">
+    <div>
+      <h2>How I work</h2>
+      <p class="abstract">At BET Software, my role is Intermediate DevOps Engineer. My background in software quality shapes how I evaluate AI features. For code review, I check the structure of model output, track costs and keep a way to switch enforcement off.</p>
+      <a class="more" href="/lab">Explore my AI lab <span aria-hidden="true">→</span></a>
     </div>
+    <Endorsement variant="pull" quotes={prEndorsement.quotes} pullQuote={prEndorsement.pullQuote}
+      attribution={prEndorsement.attribution} href={review} />
   </section>
 
-  <div class="mx-auto max-w-page px-8 section-divider"></div>
-
-  <!-- Speaking -->
-  <section>
-    <div class="mx-auto max-w-page px-8 py-section">
-      <SectionLabel label="speaking" />
-      <h2 class="mt-4 text-h2 text-text-primary">On record.</h2>
-      <p class="mt-3 max-w-prose text-body text-text-secondary">
-        Published technical talk on system resilience and the operational philosophy underneath the AI tooling.
-      </p>
-
-      <div class="mt-10">
-        <SpeakingCard talk={speaking[0]} />
-      </div>
-    </div>
-  </section>
-
-  <div class="mx-auto max-w-page px-8 section-divider"></div>
-
-  <!-- Also building -->
-  <section>
-    <div class="mx-auto max-w-page px-8 py-section">
-      <SectionLabel label="also building" />
-      <h2 class="mt-4 text-h2 text-text-primary">Smaller things that ship.</h2>
-      <p class="mt-3 max-w-prose text-body text-text-secondary">
-        Side projects, experiments and tools, built solo and shipped end to end. The point is the shipping muscle, not any one codebase.
-      </p>
-
-      <div class="mt-10 grid gap-3 md:grid-cols-2">
-        <a href="/smaller-things" class="card-elevated p-8 group flex flex-col justify-between">
-          <div>
-            <span class="mono-label">shipped solo</span>
-            <h3 class="mt-3 text-card-lead text-text-primary">{productCount} independent products</h3>
-            <p class="mt-3 text-card-body text-text-secondary max-w-prose">
-              {liveCount} of them live on the App Store, Google Play or the open web. Built end to end: edge architecture, mobile and web clients, billing, store submission, and the tests that hold it together.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-2 mt-6 font-mono text-mono-label uppercase tracking-wider text-text-primary group-hover:text-accent transition-colors">
-            see them all <span class="text-accent" aria-hidden="true">→</span>
-          </span>
-        </a>
-        <a href="/lab" class="card-elevated p-8 group flex flex-col justify-between">
-          <div>
-            <span class="mono-label">the platform underneath</span>
-            <h3 class="mt-3 text-card-lead text-text-primary">Home AI lab</h3>
-            <p class="mt-3 text-card-body text-text-secondary max-w-prose">
-              Six local models on one 12 GB GPU, an explicit local-vs-cloud routing policy, retrieval memory with citations, and a supervised agent under least privilege. Run as daily infrastructure.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-2 mt-6 font-mono text-mono-label uppercase tracking-wider text-text-primary group-hover:text-accent transition-colors">
-            see the lab <span class="text-accent" aria-hidden="true">→</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <div class="mx-auto max-w-page px-8 section-divider"></div>
-
-  <!-- About -->
-  <section>
-    <div class="mx-auto max-w-page px-8 py-section grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-6">
-      <SectionLabel label="about" />
-      <div class="max-w-prose">
-        <p class="text-body-lead text-text-body">
-          I'm an applied AI engineer based in Cape Town. Officially, my title is Intermediate DevOps Engineer at BET Software; in practice, the last two years have been AI-focused engineering: PR review automation across hundreds of repos, AI support tooling that lives where engineers already work, and a handful of consumer AI products shipped solo.
-        </p>
-        <p class="mt-6 text-body-lead text-text-body">
-          The throughline is <span class="text-accent">sustainable engineering</span> - automation that reduces the work, not the headcount. I work in the open where I can, ship in days not quarters, and prefer one well-built thing to ten half-built ones.
-        </p>
-        <div class="mt-10 flex flex-wrap gap-6">
-          <a href="/about" class="font-mono text-mono-label uppercase tracking-wider text-text-primary hover:text-accent transition-colors inline-flex items-center gap-2">
-            <span class="text-accent" aria-hidden="true">→</span> read more about me
-          </a>
-          <a href="/services" class="font-mono text-mono-label uppercase tracking-wider text-text-primary hover:text-accent transition-colors inline-flex items-center gap-2">
-            <span class="text-accent" aria-hidden="true">→</span> see what i offer teams
-          </a>
-        </div>
-      </div>
-    </div>
+  <section class="frame talk" aria-label="Speaking">
+    <p class="eyeline">Speaking · {speaking[0].series}</p>
+    <h2>{speaking[0].title}</h2>
+    <a class="more" href={speaking[0].url}>Watch on YouTube <span aria-hidden="true">↗</span></a>
   </section>
 </Base>
+
+<style>
+  .frame { max-width: 75rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2rem); }
+  .intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) 36%;
+    align-items: center; column-gap: 6%; row-gap: 1.4rem;
+    padding-block: clamp(3rem, 5vw, 4rem) 1rem;
+  }
+  .identity { align-self: end; }
+  .eyeline {
+    font: 500 .8rem/1.5 "JetBrains Mono", monospace;
+    text-transform: uppercase; letter-spacing: .1em; color: #5eead4;
+  }
+  h1, h2, h3 { font-weight: 500; color: #fafafa; letter-spacing: -.04em; }
+  h1 { margin-top: .85rem; font-size: clamp(3rem, 5.9vw, 4.9rem); line-height: 1.02; }
+  h1 span { display: block; }
+  .portrait {
+    grid-area: 1 / 2 / 3; width: 100%; aspect-ratio: 1.08; object-fit: cover;
+    object-position: 96% 35%; border-radius: .9rem;
+  }
+  .story { align-self: start; }
+  .lead { font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.55; max-width: 52ch; }
+  .actions, .heading { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; }
+  .actions { margin: 1.7rem 0 1.35rem; }
+  .actions a, .more {
+    display: inline-flex; align-items: center; min-height: 46px; gap: .65rem;
+    font-size: .96rem; font-weight: 500; color: #fafafa;
+  }
+  .actions a { padding: .65rem 1.05rem; border-radius: .45rem; }
+  .actions .primary { background: #5eead4; color: #0a0a0a; }
+  .secondary { border: 1px solid #737373; }
+  .primary:hover { background: #99f6e4; }
+  .availability, .abstract { color: #b9b9b9; line-height: 1.6; }
+  .availability { font-size: .9rem; }
+  .work, .detail { padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .heading { justify-content: space-between; margin-bottom: 1.15rem; }
+  h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); }
+  .cases, .detail { display: grid; gap: 2.5rem; }
+  .cases { grid-template-columns: repeat(3, 1fr); }
+  .cases a, .detail { border-top: 1px solid #383838; }
+  .cases a { padding-top: 1.5rem; }
+  h3 { margin-top: .65rem; font-size: 1.35rem; letter-spacing: -.025em; }
+  .abstract { margin-top: .7rem; font-size: 1rem; }
+  h3 span, .more span, .cases a:hover h3, .more:hover, .actions .secondary:hover { color: #5eead4; }
+  .detail { grid-template-columns: 1fr 1fr; }
+  .detail .more { margin-top: .6rem; }
+  @media (max-width: 800px) {
+    .intro { grid-template-columns: 1fr 25%; padding-block: 2.25rem 1rem; gap: 1.35rem .5rem; }
+    h1 { font-size: clamp(2.1rem, 10vw, 3.25rem); }
+    .portrait { grid-area: 1 / 2; border-radius: 50%; aspect-ratio: 1; }
+    .story { grid-column: 1 / -1; }
+    .actions { margin-block: 1.3rem; gap: .55rem; }
+    .actions a { padding-inline: .75rem; font-size: .9rem; gap: .35rem; }
+    .cases, .detail { grid-template-columns: 1fr; gap: 1.6rem; }
+    .cases a { padding-top: 1.25rem; }
+  }
+  @media (max-width: 360px) {
+    .actions a { width: 100%; justify-content: center; }
+  }
+</style>
