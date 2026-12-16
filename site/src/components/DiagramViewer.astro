@@ -1,0 +1,163 @@
+---
+import '../styles/diagrams.css';
+---
+<dialog class="diagram-view" aria-labelledby="diagram-heading">
+  <header class="diagram-tools">
+    <h2 id="diagram-heading">Diagram</h2>
+    <button class="magnify" type="button" data-out aria-label="Zoom out">−</button>
+    <output aria-label="Diagram zoom" aria-live="polite"></output>
+    <button class="magnify" type="button" data-in aria-label="Zoom in">+</button>
+    <button type="button" data-fit title="Fit entire diagram">Fit</button>
+    <button type="button" data-reset title="Reset zoom">Reset</button>
+    <button type="button" class="dismiss" data-close autofocus>Close</button>
+  </header>
+  <div class="diagram-paper" tabindex="0" role="region" aria-label="Enlarged diagram. Scroll or drag to explore.">
+    <div class="diagram-sheet"></div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.diagram-view');
+  if (dialog && typeof dialog.showModal === 'function') enhance(dialog);
+
+  function enhance(dialog: HTMLDialogElement) {
+    const paper = dialog.querySelector<HTMLElement>('.diagram-paper')!;
+    const sheet = dialog.querySelector<HTMLElement>('.diagram-sheet')!;
+    const output = dialog.querySelector('output')!;
+    const add = dialog.querySelector<HTMLButtonElement>('[data-in]')!;
+    const subtract = dialog.querySelector<HTMLButtonElement>('[data-out]')!;
+    let origin: HTMLButtonElement | undefined;
+    let zoom = 1;
+    let mode: 'auto' | 'fit' | 'manual' = 'auto';
+    let drawing = false;
+    let beforeOpen = { left: 0, top: 0 };
+
+    // A layout width (in CSS pixels) selects wide or narrow diagrams before scaling.
+    // Zoom then enlarges the whole layout, without clipping it at the image edges.
+    function resize(next?: number) {
+      const inset = 2 * parseFloat(getComputedStyle(paper).paddingLeft);
+      const width = paper.clientWidth - inset;
+      const height = paper.clientHeight - inset;
+      const cx = (paper.scrollLeft + paper.clientWidth / 2) / paper.scrollWidth;
+      const cy = (paper.scrollTop + paper.clientHeight / 2) / paper.scrollHeight;
+      if (next === undefined) {
+        sheet.style.zoom = '1';
+        const layout = drawing ? 1300 : Math.min(830, Math.max(275, width / 1.1));
+        sheet.style.width = layout + 'px';
+        const fit = Math.min(width / layout, height / sheet.offsetHeight);
+        next = mode === 'fit' ? fit : drawing
+          ? Math.max(1.15, width / layout)
+          : Math.min(width / layout, Math.max(1.18, Math.min(1.65, fit)));
+      }
+      zoom = Math.min(4, Math.max(.1, next));
+      sheet.style.zoom = String(zoom);
+      // Fractional font sizing can wrap an extra line at the requested scale.
+      if (mode === 'fit') {
+        for (let i = 0; i < 3; i++) {
+          const bounds = sheet.getBoundingClientRect();
+          const ratio = Math.min(width / bounds.width, height / bounds.height);
+          if (ratio >= .9999) break;
+          zoom = Math.max(.1, zoom * ratio * .99);
+          sheet.style.zoom = String(zoom);
+        }
+      }
+      output.value = Math.round(zoom * 100) + '%';
+      add.disabled = zoom >= 4;
+      subtract.disabled = zoom <= .1;
+      paper.classList.toggle('can-pan', paper.scrollWidth > paper.clientWidth + 1 || paper.scrollHeight > paper.clientHeight + 1);
+      if (mode === 'manual') {
+        paper.scrollLeft = cx * paper.scrollWidth - paper.clientWidth / 2;
+        paper.scrollTop = cy * paper.scrollHeight - paper.clientHeight / 2;
+      } else {
+        paper.scrollTo(0, 0);
+      }
+    }
+    function scaleBy(factor: number) {
+      mode = 'manual';
+      resize(zoom * factor);
+    }
+    function reset(fit = false) {
+      mode = fit ? 'fit' : 'auto';
+      resize();
+    }
+    add.onclick = () => scaleBy(1.25);
+    subtract.onclick = () => scaleBy(1 / 1.25);
+    dialog.querySelector<HTMLButtonElement>('[data-fit]')!.onclick = () => reset(true);
+    dialog.querySelector<HTMLButtonElement>('[data-reset]')!.onclick = () => reset();
+    dialog.querySelector<HTMLButtonElement>('[data-close]')!.onclick = () => dialog.close();
+    dialog.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      switch (event.key) {
+        case '+': case '=': scaleBy(1.25); break;
+        case '-': scaleBy(1 / 1.25); break;
+        case '0': reset(); break;
+        default: return;
+      }
+      event.preventDefault();
+    });
+    window.addEventListener('resize', () => {
+      if (dialog.open) reset(mode === 'fit');
+    });
+
+    // Native touch scrolling, plus drag-to-pan with a mouse.
+    let start: { x: number; y: number; left: number; top: number } | undefined;
+    paper.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !paper.classList.contains('can-pan')) return;
+      if (event.target === paper) return;
+      start = { x: event.clientX, y: event.clientY, left: paper.scrollLeft, top: paper.scrollTop };
+      paper.setPointerCapture(event.pointerId);
+      paper.classList.add('dragging');
+    });
+    paper.addEventListener('pointermove', (event) => {
+      if (!start || !paper.hasPointerCapture(event.pointerId)) return;
+      paper.scrollTo(start.left + start.x - event.clientX, start.top + start.y - event.clientY);
+    });
+    paper.addEventListener('lostpointercapture', () => {
+      start = undefined;
+      paper.classList.remove('dragging');
+    });
+
+    // Move the original figure, retaining its accessible labels and unique SVG IDs.
+    const placeholder = document.createElement('div');
+    dialog.addEventListener('close', () => {
+      const original = sheet.querySelector('figure');
+      if (!original || !origin) return;
+      const detail = original.querySelector('details');
+      if (detail) detail.open = false;
+      placeholder.replaceWith(original);
+      original.append(origin);
+      origin.focus({ preventScroll: true });
+      window.scrollTo({ ...beforeOpen, behavior: 'instant' });
+      origin = undefined;
+    });
+
+    for (const figure of document.querySelectorAll<HTMLElement>('figure.flow-diagram, figure.catalogue-flow, figure.case-flow')) {
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'diagram-expand';
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.setAttribute('aria-label', 'Expand diagram');
+      open.textContent = 'Expand';
+      figure.append(open);
+      const title = figure.querySelector('figcaption')!.lastChild!.textContent!.trim();
+      figure.addEventListener('click', (event) => {
+        if (dialog.open || !(event.target instanceof Element) || event.target.closest('a, summary')) return;
+        if (!open.contains(event.target) && !window.getSelection()?.isCollapsed) return;
+        origin = open;
+        beforeOpen = { left: window.scrollX, top: window.scrollY };
+        drawing = figure.classList.contains('lab-map');
+        placeholder.style.height = figure.offsetHeight + 'px';
+        placeholder.style.margin = getComputedStyle(figure).margin;
+        figure.replaceWith(placeholder);
+        open.remove();
+        sheet.replaceChildren(figure);
+        const detail = figure.querySelector('details');
+        if (detail) detail.open = true;
+        dialog.querySelector('h2')!.textContent = title;
+        dialog.showModal();
+        reset();
+        paper.focus({ preventScroll: true });
+      });
+    }
+  }
+</script>

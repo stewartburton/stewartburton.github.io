@@ -17,13 +17,18 @@ Izwi introduces a South African word or phrase through a home-screen widget. The
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Corpus["Bundled word collection"] --> Provider["BundledContentProvider"]
-    Provider --> App["React Native app (expo-router)"]
-    Provider --> WidgetiOS["iOS widget (Swift/SwiftUI)"]
-    Provider --> WidgetAndroid["Android widget"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Local data</span>One word collection, three views</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Bundled word collection</strong></div></li>
+    <li><div class="map-node hub"><strong>BundledContentProvider</strong></div></li>
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>React Native app</strong><span>Expo Router</span></div></div>
+      <div class="map-branch"><div class="map-node"><strong>iOS widget</strong><span>Swift and SwiftUI</span></div></div>
+      <div class="map-branch"><div class="map-node"><strong>Android widget</strong></div></div>
+    </li>
+  </ol>
+</figure>
 
 ## What I optimised for
 

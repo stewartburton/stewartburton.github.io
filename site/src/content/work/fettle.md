@@ -21,16 +21,24 @@ I shipped the mobile clients and the backend API. The selected scan mode determi
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Camera["iOS / Android app camera"] --> Worker["Cloudflare Worker (Hono)"]
-    Worker --> Vision["Mode-specific vision routing (OpenAI + Anthropic)"]
-    Worker --> D1["D1 (tools, batteries, lending)"]
-    Worker --> R2["R2 (photos, receipts)"]
-    Worker --> Ask["Ask your toolbox"]
-    D1 -->|Inventory context| Ask
-    Ask --> Answer["Answer about owned tools"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Vision and retrieval</span>How Fettle routes each request</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>iOS or Android app</strong><span>Take a photo or ask about the inventory.</span></div></li>
+    <li><div class="map-node hub"><strong>Cloudflare Worker</strong><span>Hono routes scans by mode and questions to the inventory.</span></div></li>
+    <li class="map-fork">
+      <div class="map-branch"><ol class="map-path" role="list">
+        <li><div class="map-node"><strong>One tool</strong><span>OpenAI analyses the photo.</span></div></li>
+        <li><div class="map-node"><strong>Conditional retry</strong><span>Anthropic can retry within the original time limit.</span></div></li>
+      </ol></div>
+      <div class="map-branch"><div class="map-node"><strong>Multiple tools or a receipt</strong><span>Anthropic uses instructions for the selected task.</span></div></div>
+      <div class="map-branch"><ol class="map-path" role="list">
+        <li><div class="map-node"><strong>Ask your toolbox</strong><span>Use the owner’s inventory in D1.</span></div></li>
+        <li><div class="map-node"><strong>Grounded answer</strong><span>Refer to the tools the owner has recorded.</span></div></li>
+      </ol></div>
+    </li>
+  </ol><div class="map-notes"><strong>Storage</strong><ul role="list"><li>D1 · tools, batteries and loans</li><li>R2 · photos and receipts</li></ul></div>
+</figure>
 
 ## Why I kept the more expensive multi-tool model
 

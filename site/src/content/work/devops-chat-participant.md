@@ -21,15 +21,19 @@ I built a TypeScript chat participant that routes a question to a diagnostic che
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Question in VS Code"] --> B["TypeScript extension"]
-    B --> C["Runbook search"]
-    B --> D["Diagnostic checks"]
-    C --> E["Evidence in Copilot Chat"]
-    D --> E
-    E --> F["Engineer reviews next step"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Incident triage</span>From a question to an engineering decision</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Ask a question in VS Code</strong></div></li>
+    <li><div class="map-node hub"><strong>TypeScript extension</strong><span>Routes the question from Copilot Chat</span></div></li>
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>Search runbooks</strong><span>Find the relevant procedure.</span></div></div>
+      <div class="map-branch"><div class="map-node"><strong>Run diagnostics</strong><span>Check service health, pod events and logs.</span></div></div>
+    </li>
+    <li><div class="map-node"><strong>Show the evidence in Copilot Chat</strong></div></li>
+    <li><div class="map-node decision"><strong>Engineer reviews the next step</strong><span>Any proposed change needs confirmation.</span></div></li>
+  </ol>
+</figure>
 
 ## The engineer’s decision
 

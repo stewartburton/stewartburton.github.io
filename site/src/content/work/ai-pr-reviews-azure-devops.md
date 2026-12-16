@@ -29,25 +29,30 @@ I collected feedback without blocking merges first. I then enabled required chec
 
 ## How it works
 
-```mermaid
-sequenceDiagram
-    participant Dev as Developer
-    participant PR as Azure DevOps PR
-    participant Pipe as Build Validation Pipeline
-    participant Runner as Review Runner
-    participant AI as Model provider
-    participant Metrics as Metrics Store
-
-    Dev->>PR: Opens or updates pull request
-    PR->>Pipe: Triggers build validation
-    Pipe->>Runner: Provides source branch, target branch, PR metadata
-    Runner->>Runner: Computes diff and loads standards
-    Runner->>AI: Requests structured review
-    AI-->>Runner: Returns JSON findings
-    Runner->>Runner: Validates schema and severity rules
-    Runner->>PR: Posts summary, inline comments, and status
-    Runner->>Metrics: Records usage, cost and finding severity
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Review sequence</span>From pull request to review findings</figcaption>
+  <div class="sequence-map">
+    <div class="seq-labels" aria-hidden="true">
+      <strong>Developer</strong>
+      <strong>Azure DevOps PR</strong>
+      <strong>Build validation pipeline</strong>
+      <strong>Review runner</strong>
+      <strong>Model provider</strong>
+      <strong>Metrics store</strong>
+    </div>
+    <ol role="list">
+      <li class="seq-forward" style="--start:0;--end:1"><span class="seq-actors">Developer → Azure DevOps PR</span><span class="seq-action">Open or update a pull request</span><i aria-hidden="true"></i></li>
+      <li class="seq-forward" style="--start:1;--end:2"><span class="seq-actors">Azure DevOps PR → Build validation pipeline</span><span class="seq-action">Trigger build validation</span><i aria-hidden="true"></i></li>
+      <li class="seq-forward" style="--start:2;--end:3"><span class="seq-actors">Build validation pipeline → Review runner</span><span class="seq-action">Pass source branch, target branch and PR metadata</span><i aria-hidden="true"></i></li>
+      <li class="seq-self" style="--start:3;--end:3"><span class="seq-actors">Review runner</span><span class="seq-action">Compute the diff and load coding standards</span><i aria-hidden="true"></i></li>
+      <li class="seq-forward" style="--start:3;--end:4"><span class="seq-actors">Review runner → Model provider</span><span class="seq-action">Request a structured review</span><i aria-hidden="true"></i></li>
+      <li class="seq-back" style="--start:3;--end:4"><span class="seq-actors">Model provider → Review runner</span><span class="seq-action">Return JSON findings</span><i aria-hidden="true"></i></li>
+      <li class="seq-self" style="--start:3;--end:3"><span class="seq-actors">Review runner</span><span class="seq-action">Validate the response schema and apply severity rules</span><i aria-hidden="true"></i></li>
+      <li class="seq-back" style="--start:1;--end:3"><span class="seq-actors">Review runner → Azure DevOps PR</span><span class="seq-action">Post the summary, inline comments and status</span><i aria-hidden="true"></i></li>
+      <li class="seq-forward" style="--start:3;--end:5"><span class="seq-actors">Review runner → Metrics store</span><span class="seq-action">Record usage, cost and finding severity</span><i aria-hidden="true"></i></li>
+    </ol>
+  </div>
+</figure>
 
 ## Provider choices and fallback
 

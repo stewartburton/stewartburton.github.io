@@ -17,12 +17,17 @@ I built a local statistics dashboard to explore historical draws and prize divis
 
 ## How it works
 
-```mermaid
-flowchart LR
-A["Historical results"] --> B["Analysis"]
-    B --> C["Backtest"]
-    B --> D["Dashboard"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Analysis</span>Exploring historical results</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Historical results</strong></div></li>
+    <li><div class="map-node hub"><strong>Analyse the results</strong></div></li>
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>Backtest</strong></div></div>
+      <div class="map-branch"><div class="map-node"><strong>Dashboard</strong></div></div>
+    </li>
+  </ol>
+</figure>
 
 ## What I optimised for
 

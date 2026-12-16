@@ -17,15 +17,29 @@ PowerMeter tracks prepaid electricity purchases and readings for South African h
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Web["Web app"] --> Worker["Cloudflare Worker"]
-    Mobile["iOS / Android app (Expo)"] --> Worker
-    Worker --> D1["D1 (tenants, vouchers, readings)"]
-    Worker --> Scan["Server-side meter reading with Claude Vision"]
-    Scan --> Review["User checks the proposed reading"]
-    Mobile --> RevenueCat["RevenueCat (subscriptions)"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Meter readings</span>From a meter photo to a checked reading</figcaption>
+  <ol class="map-path" role="list">
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>Web app</strong></div></div>
+      <div class="map-branch"><div class="map-node"><strong>Mobile app</strong><span>iOS and Android · Expo</span></div></div>
+    </li>
+    <li><div class="map-node hub"><strong>Cloudflare Worker</strong><span>Shared backend for both clients</span></div></li>
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>D1</strong><span>Tenant records, vouchers and readings</span></div></div>
+      <div class="map-branch"><ol class="map-path" role="list">
+        <li><div class="map-node"><strong>Claude Vision</strong><span>Read the meter photo on the server.</span></div></li>
+        <li><div class="map-node decision"><strong>User checks the reading</strong></div></li>
+      </ol></div>
+    </li>
+  </ol><div class="map-group">
+    <strong>Separate subscription path</strong>
+    <ol class="map-path" role="list">
+      <li><div class="map-node"><strong>Mobile app</strong></div></li>
+      <li><div class="map-node"><strong>RevenueCat</strong><span>Manages mobile subscriptions</span></div></li>
+    </ol>
+  </div>
+</figure>
 
 ## What I optimised for
 

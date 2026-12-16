@@ -17,12 +17,15 @@ Hadeda Havoc is a one-tap arcade game with seven South African stops. Players fl
 
 ## How it works
 
-```mermaid
-flowchart LR
-A["Tap to flap"] --> B["Flight and collisions"]
-    B --> C["Obstacles and pickups"]
-    C --> D["Score and progress"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Game loop</span>From a tap to a score</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Tap to flap</strong></div></li>
+    <li><div class="map-node hub"><strong>Update flight and check collisions</strong></div></li>
+    <li><div class="map-node"><strong>Handle obstacles and pickups</strong></div></li>
+    <li><div class="map-node"><strong>Update score and progress</strong></div></li>
+  </ol>
+</figure>
 
 ## What I optimised for
 

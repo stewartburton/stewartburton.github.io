@@ -2,13 +2,65 @@
 interface Props {
   svg: string;
   alt: string;
+  version: number;
 }
-const { svg, alt } = Astro.props;
-// The image role and label live on the wrapper, so hide the inline SVG from the a11y tree.
+const { svg, alt, version } = Astro.props;
 const markup = svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+const label = version === 1 ? 'Personal agent and local inference'
+  : version === 2 ? 'Personal agent and optional team hand-off'
+  : version === 3 ? 'Two environments sharing one GPU' : 'Lab architecture';
 ---
 
-<figure class="card-elevated p-4 md:p-6 overflow-x-auto">
-  <div class="min-w-[880px]" role="img" aria-label={alt} set:html={markup} />
-  <p class="md:hidden mt-3 mono-meta">scroll sideways to see the whole diagram</p>
+<figure class="flow-diagram lab-map" aria-labelledby="lab-flow-title">
+  <figcaption id="lab-flow-title"><span>Architecture · v{version}</span>{label}</figcaption>
+  {version === 1 || version === 2 ? (
+    <>
+      <ol class="map-path" role="list">
+        <li class="map-fork">
+          <div class="map-branch"><div class="map-node"><strong>{version === 1 ? 'Phone' : 'WhatsApp'}</strong><span>Chat, voice notes and photos</span></div></div>
+          <div class="map-branch"><div class="map-node"><strong>Desktop microphone</strong><span>Real-time voice</span></div></div>
+          <div class="map-branch"><div class="map-node"><strong>Home Assistant</strong><span>Camera events</span></div></div>
+        </li>
+        <li><div class="map-node hub"><strong>Personal agent</strong><span>Registered tools, tiered approvals and an audit log</span></div></li>
+        <li class="map-fork">
+          <div class="map-branch"><div class="map-node"><strong>llama-swap</strong><span>Local models selected by role</span></div></div>
+          <div class="map-branch"><div class="map-node"><strong>Qdrant</strong><span>Retrieval from Obsidian notes</span></div></div>
+          <div class="map-branch"><div class="map-node"><strong>n8n and ntfy</strong><span>Automation and phone alerts</span></div></div>
+        </li>
+      </ol>
+      {version === 2 ? (
+        <div class="map-group">
+          <strong>Optional hand-off</strong>
+          <ol class="map-path" role="list">
+            <li><div class="map-node optional"><strong>Paperclip</strong><span>Routes work to local and cloud agents with review gates.</span></div></li>
+          </ol>
+        </div>
+      ) : (
+        <div class="map-group"><strong>Named exceptions only</strong><div class="map-node optional"><strong>Cloud coding agents</strong></div></div>
+      )}
+    </>
+  ) : version === 3 ? (
+    <ol class="map-path" role="list">
+      <li><div class="map-node hub"><strong>Shared GPU</strong><span>RTX 4070 · 12 GB · separate sessions</span></div></li>
+      <li class="map-fork">
+        <div class="map-branch">
+          <ol class="map-path" role="list">
+            <li><div class="map-node"><strong>Existing platform</strong><span>Hermes and application workflows</span></div></li>
+            <li><div class="map-node"><strong>llama-swap and llama.cpp</strong><span>Model assignments retained</span></div></li>
+          </ol>
+        </div>
+        <div class="map-branch">
+          <ol class="map-path" role="list">
+            <li><div class="map-node"><strong>Manual experiment</strong><span>Check GPU headroom before launch.</span></div></li>
+            <li><div class="map-node"><strong>Unsloth Studio</strong><span>Separate environment and storage</span></div></li>
+            <li><div class="map-node optional"><strong>Planned evaluation</strong><span>Compare quality and latency before any separate promotion decision.</span></div></li>
+          </ol>
+        </div>
+      </li>
+    </ol>
+  ) : <p>{alt}</p>}
+  <details class="lab-drawing">
+    <summary>Full architecture drawing</summary>
+    <div role="img" aria-label={alt} set:html={markup} />
+  </details>
 </figure>

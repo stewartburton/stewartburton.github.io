@@ -17,13 +17,16 @@ ShotKit turns a camera direction into a proposed mission. I built a planning int
 
 ## How it works
 
-```mermaid
-flowchart LR
-A["Shot description"] --> B["Proposed path"]
-    B --> C["Map and planning estimates"]
-    C --> D["Pilot review"]
-    D --> E["KMZ export"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Shot planning</span>From a shot description to a flight plan</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Describe the shot</strong></div></li>
+    <li><div class="map-node hub"><strong>Propose a path</strong></div></li>
+    <li><div class="map-node"><strong>Map the route and estimate the flight</strong></div></li>
+    <li><div class="map-node decision"><strong>Pilot reviews the plan</strong></div></li>
+    <li><div class="map-node"><strong>Export a KMZ file</strong></div></li>
+  </ol>
+</figure>
 
 ## What I optimised for
 

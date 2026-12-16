@@ -21,13 +21,16 @@ I gave the request a template. My tool reads it, checks required fields and secr
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Structured request"] --> B["Validate fields and references"]
-    B --> C["Compare existing definitions"]
-    C --> D["Proposed YAML diff"]
-    D --> E["Engineer review"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Configuration review</span>From a Kafka request to a proposed change</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Structured request</strong><span>Describe the topic or connector in the request template.</span></div></li>
+    <li><div class="map-node"><strong>Validate the request</strong><span>Check required fields, environment and secret references.</span></div></li>
+    <li><div class="map-node"><strong>Compare definitions</strong><span>Look for a matching topic or a configuration conflict.</span></div></li>
+    <li><div class="map-node hub"><strong>Proposed YAML diff</strong><span>Show the change alongside the validation findings.</span></div></li>
+    <li><div class="map-node decision"><strong>Engineer reviews the proposal</strong><span>Deployment is a separate GitOps step.</span></div></li>
+  </ol>
+</figure>
 
 ## Review boundary
 
