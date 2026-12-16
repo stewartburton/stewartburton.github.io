@@ -2,6 +2,7 @@
 import SectionLabel from './SectionLabel.astro';
 import StackChips from './StackChips.astro';
 import LabVersionNav from './LabVersionNav.astro';
+import DiagramViewer from './DiagramViewer.astro';
 import LabDiagram from './LabDiagram.astro';
 import type { LabVersion } from '../lib/lab';
 
@@ -80,7 +81,7 @@ const cellClass: Record<string, string> = {
       <h2 class="text-h2 text-text-primary">{data.diagram.heading}</h2>
       <p class="mt-5 max-w-prose text-body text-text-body">{data.diagram.intro}</p>
       <div class="mt-8">
-        <LabDiagram svg={version.svg} alt={data.diagram.alt} />
+        <LabDiagram version={data.version} svg={version.svg} alt={data.diagram.alt} />
       </div>
     </div>
   </div>
@@ -245,3 +246,5 @@ const cellClass: Record<string, string> = {
     </section>
   </>
 ))}
+
+<DiagramViewer />

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Endorsement from '../components/Endorsement.astro';
+import SpeakingCard from '../components/SpeakingCard.astro';
 import speaking from '../data/speaking.json';
 import endorsements from '../data/endorsements.json';
 
@@ -97,17 +98,17 @@ const furtherCases = [
   <section class="detail frame" aria-label="Engineering background">
     <div>
       <h2>How I work</h2>
-      <p class="abstract">Before enabling merge checks in Azure DevOps, I ran the reviewer in advisory mode. I used the findings to refine prompts and severity rules, then enabled enforcement one repository at a time. Teams could monitor cost and switch enforcement off.</p>
+      <p class="abstract">I start with the decision an engineer needs to make and work backwards. What information do they need? Which parts of the job can I automate, and where does their judgement matter?</p>
+      <p class="abstract">I test my tools against real examples and look closely at what they miss. Engineers should be able to check the evidence, challenge the result and decide what happens next.</p>
       <a class="more" href="/lab">Explore my AI lab <span aria-hidden="true">→</span></a>
     </div>
     <Endorsement variant="pull" quotes={prEndorsement.quotes} pullQuote={prEndorsement.pullQuote}
-      attribution={prEndorsement.attribution} href={review} />
+      attribution={prEndorsement.attribution} href={review + "/#endorsement"} />
   </section>
 
-  <section class="frame talk" aria-label="Speaking">
-    <p class="eyeline">Speaking · {speaking[0].series}</p>
-    <h2>{speaking[0].title}</h2>
-    <a class="more" href={speaking[0].url}>Watch on YouTube <span aria-hidden="true">↗</span></a>
+  <section class="frame talk" aria-labelledby="speaking">
+    <h2 id="speaking">Speaking</h2>
+    <SpeakingCard talk={speaking[0]} />
   </section>
 </Base>
 
@@ -147,7 +148,9 @@ const furtherCases = [
   .availability { grid-area: 3 / 2; font-size: .95rem; line-height: 1.5; }
   .location { display: block; color: #fafafa; font-weight: 500; margin-bottom: .25rem; }
   #selected { scroll-margin-top: 1.5rem; }
-  .work, .detail { padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .talk { border-top: 1px solid #383838; }
+  .talk h2 { margin-bottom: 1.25rem; }
+  .work, .detail, .talk { padding-block: clamp(2rem, 4vw, 3.5rem); }
   .heading { justify-content: space-between; margin-bottom: 1.15rem; }
   h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); }
   .cases, .detail { display: grid; gap: 2.5rem; }

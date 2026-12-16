@@ -31,8 +31,8 @@ const lead = pullQuote ?? quotes[0];
 ) : (
   <figure>
     <span class="mono-label text-accent">endorsement</span>
-    <blockquote class="mt-6 text-body-lead text-text-body max-w-prose">{lead}</blockquote>
-    <figcaption class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+    <blockquote class="mt-4 text-body-lead text-text-body max-w-prose">“{lead}”</blockquote>
+    <figcaption class="mt-4 flex flex-col items-start gap-1">
       <span class="inline-flex items-center gap-3">
         <span class="accent-rule" aria-hidden="true"></span>
         <span class="font-mono text-mono-meta uppercase tracking-wide text-text-secondary">{attribution}</span>
@@ -40,9 +40,9 @@ const lead = pullQuote ?? quotes[0];
       {href && (
         <a
           href={href}
-          class="font-mono text-mono-label uppercase tracking-wider text-text-primary hover:text-accent transition-colors inline-flex items-center gap-2"
+          class="font-mono text-mono-label uppercase tracking-wider text-text-primary hover:text-accent transition-colors inline-flex min-h-11 items-center gap-2"
         >
-          read the case study <span class="text-accent" aria-hidden="true">→</span>
+          read the full endorsement <span class="text-accent" aria-hidden="true">→</span>
         </a>
       )}
     </figcaption>

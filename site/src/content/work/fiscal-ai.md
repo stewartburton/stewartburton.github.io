@@ -17,12 +17,15 @@ I explored how an accounting team could review documents, identify missing infor
 
 ## How it works
 
-```mermaid
-flowchart LR
-A["Example documents"] --> B["Extraction and classification"]
-    B --> C["Draft for review"]
-    C --> D["Accountant checks the result"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Prototype</span>Preparing documents for review</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Example documents</strong></div></li>
+    <li><div class="map-node hub"><strong>Extract and classify information</strong></div></li>
+    <li><div class="map-node"><strong>Prepare a draft</strong></div></li>
+    <li><div class="map-node decision"><strong>Accountant checks the result</strong></div></li>
+  </ol>
+</figure>
 
 ## What I optimised for
 

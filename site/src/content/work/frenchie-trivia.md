@@ -17,13 +17,22 @@ Frenchie Trivia is a mobile quiz game about French Bulldogs. It combines short r
 
 ## How it works
 
-```mermaid
-flowchart LR
-    App["Expo/React Native app"] --> Cache["AsyncStorage cache\n(version-aware)"]
-    App --> Worker["Cloudflare Worker (Hono)"]
-    Worker --> D1["D1 (questions, scores, achievements)"]
-    Worker --> Redis["Upstash Redis\n(leaderboard rankings)"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Quiz architecture</span>Local and online quiz data</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node hub"><strong>Expo and React Native app</strong></div></li>
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>AsyncStorage</strong><span>Version-aware local cache</span></div></div>
+      <div class="map-branch"><ol class="map-path" role="list">
+        <li><div class="map-node"><strong>Cloudflare Worker (Hono)</strong></div></li>
+        <li class="map-fork">
+          <div class="map-branch"><div class="map-node"><strong>D1</strong><span>Questions, scores and achievements</span></div></div>
+          <div class="map-branch"><div class="map-node"><strong>Upstash Redis</strong><span>Leaderboard rankings</span></div></div>
+        </li>
+      </ol></div>
+    </li>
+  </ol>
+</figure>
 
 ## What I optimised for
 

@@ -21,13 +21,16 @@ The CLI inventories repositories and related resources. Operators can prepare a 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Inventory"] --> B["Plan and dry run"]
-    B --> C["Select repositories"]
-    C --> D["Run migration"]
-    D --> E["Verify destination"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Azure DevOps → GitHub</span>Planning and checking a migration</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Inventory</strong><span>List source repositories and related resources.</span></div></li>
+    <li><div class="map-node"><strong>Plan and dry run</strong><span>Preview the batch before making changes.</span></div></li>
+    <li><div class="map-node decision"><strong>Select repositories</strong><span>Confirm which repositories to include.</span></div></li>
+    <li><div class="map-node hub"><strong>Run the migration</strong><span>Move the selected repositories to GitHub.</span></div></li>
+    <li><div class="map-node"><strong>Verify the destination</strong><span>Compare the branch names and check the history before cutover.</span></div></li>
+  </ol>
+</figure>
 
 ## Verification
 

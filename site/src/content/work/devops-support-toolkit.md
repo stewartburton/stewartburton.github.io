@@ -21,15 +21,22 @@ I built a command-line toolkit and used it locally for several months while on s
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Engineer on support"] --> B["Local command line"]
-    B --> C["Diagnostic checks"]
-    D["FastAPI interface"] --> C
-    C --> E["Health and deployment status"]
-    C --> F["Alerts and log search"]
-    C --> G["Runbook search"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Support toolkit</span>Two interfaces, one set of checks</figcaption>
+  <ol class="map-path" role="list">
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>Local command line</strong><span>Used on support shifts</span></div></div>
+      <div class="map-branch"><div class="map-node"><strong>FastAPI</strong><span>Available to the editor extension</span></div></div>
+    </li>
+    <li><div class="map-node hub"><strong>Python diagnostics</strong></div></li>
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>System state</strong><span>Service health and deployment status</span></div></div>
+      <div class="map-branch"><div class="map-node"><strong>Alerts and logs</strong><span>Dynatrace alerts and Elasticsearch queries</span></div></div>
+      <div class="map-branch"><div class="map-node"><strong>Runbooks</strong><span>Relevant support procedures</span></div></div>
+    </li>
+    <li><div class="map-node decision"><strong>Engineer decides what to investigate next</strong></div></li>
+  </ol>
+</figure>
 
 ## How I used it
 

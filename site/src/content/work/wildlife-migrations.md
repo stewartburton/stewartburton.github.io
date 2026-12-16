@@ -17,12 +17,17 @@ I built a wildlife migration explorer around species profiles, route data and a 
 
 ## How it works
 
-```mermaid
-flowchart LR
-A["Species and route data"] --> B["React interface"]
-    B --> C["Map view"]
-    B --> D["Species profiles"]
-```
+<figure class="flow-diagram" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Archived project</span>Exploring migration routes</figcaption>
+  <ol class="map-path" role="list">
+    <li><div class="map-node"><strong>Species and route data</strong></div></li>
+    <li><div class="map-node hub"><strong>React interface</strong></div></li>
+    <li class="map-fork">
+      <div class="map-branch"><div class="map-node"><strong>Map view</strong></div></div>
+      <div class="map-branch"><div class="map-node"><strong>Species profiles</strong></div></div>
+    </li>
+  </ol>
+</figure>
 
 ## What I optimised for
 
