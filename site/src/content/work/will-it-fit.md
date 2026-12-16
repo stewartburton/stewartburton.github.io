@@ -3,17 +3,17 @@ title: "Will It Fit"
 category: "product"
 status: "In development · iOS"
 order: 13
-role: "Solo founder, designer, and engineer"
-summary: "Scan a space once with LiDAR, then scan anything, anywhere, and know in seconds whether it fits - and exactly how to angle it in. Premium, offline, one-time-purchase iOS utility, no accounts and no subscription."
+role: "Independent developer"
+summary: "An iOS app that uses LiDAR scans or entered dimensions to estimate whether an object will fit in a space and pass through the opening."
 stack: ["Swift", "SwiftUI", "ARKit LiDAR", "SwiftData"]
 liveUrl: null
 repoUrl: null
-why: "Every 'will it fit in my car / doorway / suitcase' question gets answered by squinting at a tape measure. LiDAR on a phone already has the geometry - the missing piece is a fast, offline containment check with a real insertion path, not just a bounding-box guess."
+why: "An object can fit inside a space yet fail to pass through its opening. I built separate checks for those two questions."
 ---
 
 ## What it is
 
-A native iOS utility that scans a space once with the phone's LiDAR sensor, then checks whether an object fits into it - including the angle it needs to go in at, not just whether its bounding box is smaller. Given several objects, a multi-object "Pack Check" answers whether they all pack into one container together. Built for the recurring real-world question of "will this couch/box/suitcase fit through that door/trunk/gap."
+I built a SwiftUI interface over a geometry library. Users can scan a space with a supported iPhone or enter measurements, then compare them with the dimensions of an object.
 
 ## How it works
 
@@ -29,10 +29,10 @@ flowchart LR
 
 ## What I optimised for
 
-- **A portable math core.** `FitKit` - voxel containment, convex hulls, orientation search, insertion-path BFS, passage traversal - is deliberately built with zero UIKit/ARKit/SwiftUI dependencies, so the hard geometry logic is testable (180+ tests) independent of the app shell.
-- **Real insertion paths, not bounding boxes.** The engine checks whether an object can actually be walked through a passage at some orientation, which is the difference between a useful answer and a naive dimension comparison.
-- **No accounts, no cloud, no subscription.** A premium one-time purchase, fully offline - the kind of utility that shouldn't need a login to tell you if your couch fits.
+- **A separate calculation library.** FitKit isolates the geometry from the interface so I can test it with known dimensions.
+- **Paths as well as volume.** I check possible orientations and how an object might pass through an opening.
+- **Measurement limits.** A scan gives an estimate. Tight clearances need a physical check.
 
 ## Status
 
-In active build. The FitKit math core - including the multi-object packing engine - passes 180+ tests, run locally on Windows via the official Swift toolchain (macOS CI is manual-only); the SwiftUI app scaffold has every screen wired up in code with SwiftData models and a Keychain-backed entitlement store, pending its first compile-and-run on a Mac. AR scanning, real-device verification, and monetization are next.
+In development for iOS.

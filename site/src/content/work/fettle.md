@@ -3,37 +3,47 @@ title: "Fettle"
 category: "product"
 status: "Live · iOS + Android"
 order: 1
-role: "Solo founder, designer, and engineer"
-summary: "A tool inventory app for iOS and Android. AI identifies tools from photos, and Ask your toolbox answers plain-English questions using the tools you actually own."
-stack: ["Cloudflare Workers", "Hono", "D1", "R2", "Claude Vision", "Expo/React Native"]
+role: "Independent developer"
+summary: "I built an iOS and Android inventory app with separate AI routes for single tools, groups of tools, receipts and questions about the owner’s inventory. I benchmarked recognition, latency and cost before choosing a route."
+stack: ["Cloudflare Workers", "OpenAI", "Anthropic", "Hono", "D1", "R2", "Expo/React Native"]
 liveUrl: "https://fettle.tools"
 repoUrl: null
-why: "Consumer inventory apps rarely survive contact with a real toolbox - too many brands, too many odd form factors. Fettle's bet is that vision identification plus a battery-compatibility matrix is the one feature worth building first."
+why: "A model can draw a tighter box around the wrong tool. I scored recognition separately from crop quality so that cost and speed could be weighed against the risk of missing an item."
 ---
 
-## What it is
+## Choosing the right model for each task
 
-A private, cross-brand smart catalog for the modern toolbox. Photograph a tool and Fettle identifies it, catalogues it, remembers where it's stored, and tells you which batteries fit which tools across the major cordless platforms - so a Milwaukee pack doesn't get bought for a DeWalt drill by mistake.
+I shipped the mobile clients and the backend API. The selected scan mode determines which model receives an image. A question about the collection follows a separate path grounded in the owner’s inventory.
 
-Ask your toolbox answers questions such as “Do I have what I need to hang a shelf?” using the owner’s catalogued tools. Fettle also compares a job’s kit list with that inventory to show what’s missing before work starts. Full job-kit matching is a Pro feature.
+- **One tool.** OpenAI handles identification first. A timeout, error or unusable answer can trigger an Anthropic retry within the original time budget.
+- **Multiple tools.** I kept the existing Anthropic model after comparing recognition, crop quality, response time and estimated cost.
+- **Receipts.** I paired an Anthropic model with receipt-specific instructions. I tested the product family, amount, manufacturer and date separately because a correct total can hide a wrong item.
 
 ## How it works
 
 ```mermaid
 flowchart LR
     Camera["iOS / Android app camera"] --> Worker["Cloudflare Worker (Hono)"]
-    Worker --> Vision["Claude Vision identify"]
+    Worker --> Vision["Mode-specific vision routing (OpenAI + Anthropic)"]
     Worker --> D1["D1 (tools, batteries, lending)"]
     Worker --> R2["R2 (photos, receipts)"]
-    Worker --> Client["iOS / Android app + marketing/admin site"]
+    Worker --> Ask["Ask your toolbox"]
+    D1 -->|Inventory context| Ask
+    Ask --> Answer["Answer about owned tools"]
 ```
 
-## What I optimised for
+## Why I kept the more expensive multi-tool model
 
-- **One backend, native mobile clients.** The iOS and Android apps and the marketing/admin surface at fettle.tools share the same Worker API - auth, tools CRUD, photos, identify, lending, and IAP entitlements all live in one place.
-- **The battery matrix.** Cross-brand cordless tools are the actual pain point owners have - a "Missing a charger?" card with wall-voltage cautions for cross-region purchases is the feature that makes the catalog worth keeping open.
-- **Monetization that doesn't get in the way.** A Pro subscription (verified server-side) sits alongside Amazon Associates affiliate routing for restock suggestions - neither blocks the core cataloguing loop.
+I ran 13 fully labelled cases twice. I counted a match only when the model identified the tool family and assigned it to the right source photo. Across 92 reference observations, the existing model matched all 92 in 104 detections. The candidate matched 76 in 84 detections.
+
+The candidate drew tighter crops and returned fewer extra detections. Across the wider 30 scans per model, its estimated cost per scan was about 7% lower. I kept the original because a user can discard an extra suggestion during review, while a missing tool can go unnoticed.
+
+## Testing answers against the inventory
+
+An answer could name the right tool but link to a different one. I moved brand counts into code, gave the model typed inventory fields and short record references, then checked the answer and its linked records separately.
+
+I ran the same 28 questions twice against one inventory for each version. The number of answers passing all applicable factual and link checks rose from 52 out of 56 to 56 out of 56. That result describes this test set. It leaves other inventories and question types to test.
 
 ## Status
 
-Live on iOS and Android, with native camera capture and Fettle Pro. Available on the [App Store](https://apps.apple.com/za/app/fettle-tool-inventory/id6788440954) and [Google Play](https://play.google.com/store/apps/details?id=tools.fettle.app). The backend, marketing site and admin surface run at [fettle.tools](https://fettle.tools), sharing the same Worker API with the mobile apps.
+Available on the [App Store](https://apps.apple.com/za/app/fettle-tool-inventory/id6788440954) and [Google Play](https://play.google.com/store/apps/details?id=tools.fettle.app).

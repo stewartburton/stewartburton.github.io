@@ -18,11 +18,7 @@ interface Props {
 
 const { talk } = Astro.props;
 
-const monthLong = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const [year, month] = talk.date.split('-');
-const dateLabel = `${monthLong[Number(month) - 1]} ${year}`;
-
-const caption = `${talk.series} · Episode ${talk.episode} · ${dateLabel} · ${talk.duration}`;
+const caption = `${talk.series} · Episode ${talk.episode}`;
 const altText = `${talk.series} Episode ${talk.episode} - ${talk.title}`;
 const linkLabel = `Watch ${talk.series} Episode ${talk.episode} on YouTube (opens in new tab)`;
 ---

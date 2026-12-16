@@ -1,29 +1,31 @@
 ---
-title: "AI pull request reviews on Azure DevOps"
+title: "OpenAI code review across Azure DevOps and GitHub"
 category: "enterprise"
-status: "Live in production"
+status: "Production rollout"
 order: 1
-role: "Designer, builder, and rollout owner"
-summary: "I built the reviewer into Azure DevOps pipelines. Every finding had to pass a schema check. Each repository could then choose which severity levels blocked a merge."
-stack: ["Python", "Azure DevOps APIs", "LLM API", "Build pipelines", "JSON Schema", "Branch policies"]
+role: "Review design, integration and rollout"
+summary: "I independently designed, built and rolled out OpenAI-powered code review across both platforms. I translated company engineering standards into prompts and refined reusable review requirements in SKILL.md."
+stack: ["OpenAI API", "Python", "Azure DevOps", "GitHub", "JSON Schema", "Branch policies", "GitHub Models"]
 liveUrl: null
 repoUrl: null
-why: "Separating model output from merge policy made it possible to test a change in advisory mode, inspect its cost and disable it centrally if needed."
+why: "A reviewer can flag a possible defect. The engineering team decides which findings justify a merge check and how to turn that check off."
 ---
 
-## The problem
+## Designing a review engineers can act on
 
-Reviewers applied standards inconsistently across teams. Before a model could influence a merge, we needed a way to check its output, measure its cost and switch it off safely.
+I wrote prompts that turn coding conventions and company engineering standards into criteria for reviewing a change. I refined reusable requirements in `SKILL.md`. For each finding, I wanted an engineer to see the affected lines, the risk and the reasoning behind the severity.
 
-## How I evaluated the rollout
+Flagship OpenAI models analyse the changes. I designed the review criteria across Azure DevOps and GitHub, then handled integration and enforcement separately for each platform.
 
-I piloted the reviewer in advisory mode and tracked findings by severity. I used those results to tune the prompts and severity rules before enabling merge checks one repository at a time.
+## From model output to an Azure DevOps check
 
-I tracked adoption, cost and finding distribution in [a separate reporting system](/work/pr-review-management-reporting). Those measures describe how the system runs. Estimating accuracy would also require comparing findings against human judgements.
+I built the integration in Python. The review runner combines the diff with the relevant standards and asks the model for structured findings. It validates each finding against JSON Schema, rejecting malformed output before it reaches the pull request.
 
-## The approach
+The runner posts inline comments and a check result. Repository settings determine the severity threshold. Branch policy determines whether that check must pass before a merge. A finding can be valid JSON and still be wrong, so I inspected examples before tuning the prompts and thresholds.
 
-I separated the model’s recommendations from the decision to block a merge. The reviewer returns structured JSON with a severity, file path, line range and rationale. The pipeline validates that structure and applies the repository’s branch policy.
+## Starting in advisory mode
+
+I collected feedback without blocking merges first. I then enabled required checks one repository at a time and added a central switch to disable enforcement. [Review dashboards](/work/pr-review-management-reporting/) let engineering leads compare usage, cost and severity trends as the rollout expanded.
 
 ## How it works
 
@@ -33,7 +35,7 @@ sequenceDiagram
     participant PR as Azure DevOps PR
     participant Pipe as Build Validation Pipeline
     participant Runner as Review Runner
-    participant AI as AI Backend / Heuristic Fallback
+    participant AI as Model provider
     participant Metrics as Metrics Store
 
     Dev->>PR: Opens or updates pull request
@@ -44,18 +46,13 @@ sequenceDiagram
     AI-->>Runner: Returns JSON findings
     Runner->>Runner: Validates schema and severity rules
     Runner->>PR: Posts summary, inline comments, and status
-    Runner->>Metrics: Publishes review usage and quality metrics
+    Runner->>Metrics: Records usage, cost and finding severity
 ```
 
-## What I built
+## Provider choices and fallback
 
-- **Diff extractor and prompt assembler.** Pulls the unified diff from the PR, attaches the team's review standards, and constructs a deterministic prompt with explicit severity rubrics.
-- **Schema-validated reviewer.** Each response goes through JSON Schema validation. The pipeline drops malformed findings. A correctly structured finding can still be wrong.
-- **Heuristic fallback.** When credentials or quotas are unavailable, a deterministic linter-shaped fallback runs in place of the model so the pipeline behaves predictably.
-- **Severity-aware posting.** Summary comment with overall risk, plus inline file comments for actionable findings. Critical and high findings can be wired to fail the build via branch policy; advisory findings always post but don't block.
-- **Cost and usage telemetry.** Every run writes a metrics artifact: token counts, model used, finding distribution, repo and PR identifiers (sanitised). These roll up into a central store for management reporting.
-- **Kill-switch and per-repo opt-in.** A central config can disable the reviewer org-wide in one commit, or scope it to a specific list of repositories.
+I integrated GitHub Models as an alternative provider. For quota limits I also provided a deterministic fallback. It applies a narrower set of rules and cannot assess the full context of a change.
 
-## Rollout
+## The separate GitHub Copilot workflow
 
-Hundreds of repositories use this reviewer during build validation, with thousands of reviews per month. Each review produces a cost record, and the central configuration lets me disable the reviewer for one repository or the entire rollout.
+I built [rollout tooling for GitHub Copilot](/work/ai-pr-reviews-github-copilot/) that proposes repository-specific review guidance through a pull request. Engineers review that guidance and repository owners decide how to configure GitHub rulesets. The reporting view spans platforms, while each platform retains its own enforcement controls.

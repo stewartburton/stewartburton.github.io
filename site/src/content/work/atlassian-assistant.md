@@ -1,61 +1,45 @@
 ---
-title: "Atlassian assistant for VS Code and Codex"
+title: "AI tools for Confluence documentation and Jira tasks"
 category: "enterprise"
-status: "Live in production"
+status: "AI assistant"
 order: 6
-role: "Designer and builder"
-summary: "A policy-compatible assistant that brings wiki and issue-tracker search into VS Code and a CLI - using direct REST APIs and per-user credentials, working within the constraints that blocked the standard MCP path."
-stack: ["TypeScript", "Python", "Atlassian REST APIs", "JIRA Cloud + Server", "VS Code Extension API", "Codex skill"]
+role: "Design and implementation"
+summary: "I built tools for the company’s existing Confluence and Jira setup. Engineers can find and create Confluence documentation, search Jira issues and create or update Jira tasks. The tools support natural language and slash commands, with workflows in Codex, VS Code and the terminal."
+stack: ["Python", "TypeScript", "Language models", "Codex", "VS Code", "Command-line tools"]
+anonymised: true
 liveUrl: null
 repoUrl: null
-why: "Most enterprise AI projects die when they hit policy. The interesting work isn't the integration - it's finding the path through. A read-only, per-user-token, REST-based assistant gets you 90% of the value of MCP integration with zero of the platform exception process."
+why: "Engineers can check for related work before opening another ticket and create a Confluence page to document what they learned. For changes that require approval, they can compare the saved result with the draft they approved."
 ---
 
-## The problem
+<figure class="case-flow" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Human approval</span>From draft to verified change</figcaption>
+  <ol role="list">
+    <li><strong>Check for related work</strong><span>Search with the user’s permissions. Before creating a Jira task, check for similar tickets.</span></li>
+    <li><strong>Review the page or task</strong><span>Show the new Confluence page or proposed Jira change. Ask the user to approve the exact content and destination.</span></li>
+    <li><strong>Apply one approved change</strong><span>Accept a short-lived confirmation once, even with concurrent requests.</span></li>
+    <li><strong>Read the result back</strong><span>Compare the saved record or attachment with the approved change.</span></li>
+  </ol>
+</figure>
 
-The team needed AI-assisted access to wiki and issue-tracker content from inside the IDE. The natural path - MCP integration - was blocked by policy on shared service credentials and centrally hosted servers. Engineers and managers still had to look up wiki pages, search tickets, and summarise activity many times a day.
+## Finding and creating documentation
 
-## The approach
+Engineers can look up a guide or create a new Confluence page. I built the authenticated command-line tool to work within the caller’s existing permissions.
 
-Take the MCP path off the table. Use the Atlassian REST APIs directly. Issue **per-user tokens** instead of shared service credentials. Stay **read-only**. Ship the same capability through two surfaces: a VS Code chat participant for interactive use and a Codex skill with CLI scripts for terminal users. Keep credentials in VS Code SecretStorage or environment variables - never in a config file.
+## Drafting Jira tasks
 
-## How it works
+A natural-language search returns relevant Jira issues. Before creating a new Jira task, the tools check for similar tickets to help prevent duplicates. When drafting a task, they suggest two estimates for the engineer to review, one in story points and one in work hours.
 
-```mermaid
-flowchart TD
-    User["User"] --> VSCode["VS Code Assistant"]
-    User --> Codex["Codex Skill"]
+## Keeping the user in control
 
-    VSCode --> Client["Atlassian REST Client"]
-    Codex --> CLI["Python CLI"]
-    CLI --> Client
+For changes that require approval, I built a preview of the exact content and destination. The tool binds the confirmation to that change, then reads back the saved record or attachment to verify the result.
 
-    Client --> Wiki["Wiki API"]
-    Client --> Issues["Issue Tracker API"]
+## What I changed for concurrent uploads
 
-    Wiki --> Summaries["Markdown + LLM Summary"]
-    Issues --> Summaries
-    Summaries --> User
-```
+I reproduced a concurrency issue in attachment uploads. I made each confirmation short-lived and claimed it atomically so the same approval could not be used twice. For uploads, I bound approval to a digest of the file and used names designed to avoid collisions.
 
-## What I built
+Separate approvals can still authorise independent changes. I used version checks for edits.
 
-- **Wiki search and retrieval.** Keyword search, page fetch, Markdown conversion. Long pages get summarised before being shown.
-- **Issue queries.** Generated and raw query language - engineers describe what they want, the assistant proposes the query, runs it, and summarises results.
-- **Activity questions.** "What did this user touch in the last week" across wiki and issue tracker.
-- **One-click installers.** Windows and macOS installers that handle token entry, secret storage, and VS Code extension registration in a single flow.
-- **No server.** The assistant is entirely client-side. There's no shared backend to compromise, no service credential to rotate, and no platform exception to chase.
+## What I checked
 
-## Beyond read-only: JIRA task and epic automation
-
-The same REST integration powers a separate *write* workflow for JIRA: fully-automated creation of tasks and epics from templates, programmatic transitions between statuses, parent/child linking, and bulk updates across saved filters. No prepare/confirm gate - once the trigger fires, the workflow runs end-to-end.
-
-This is what turns "an assistant for searching" into "an assistant for getting work moved through the board." Standing up a sprint's worth of stories from a planning template, retitling and reassigning a batch of tickets after a re-org, or transitioning every ticket linked to a release - all things that previously took an afternoon of clicking - become a single structured call.
-
-## Outcome
-
-A policy-compatible way to bring enterprise knowledge into the AI workflow that engineers were already using. The assistant ships the value the MCP route was meant to ship - without the security and infrastructure dependencies that blocked it. Wiki and ticket lookups that previously took 5-15 minutes through portal search become natural-language queries with summarised answers.
-
-## Why per-user tokens matter
-
-Per-user tokens are the unlock. They preserve the audit trail (every query is attributable), respect existing access controls (the assistant can only see what the user can see), and avoid the shared-credential failure modes that block most enterprise AI integrations. It's not the most exciting design choice in this portfolio, but it's the one that made everything else possible.
+I tested independent confirmations, attempts to reuse a confirmation and cases where the saved result could not be verified. In that last case, the user needs to know the outcome is uncertain.
