@@ -1,0 +1,375 @@
+---
+/* A synthesis of the public lab snapshots. Keep historical claims tied to their version. */
+const inputs = [
+  {
+    title: 'WhatsApp via Hermes',
+    detail: 'Messages, photos and voice notes. The CPU transcribes the notes.',
+    icon: 'M21 11.5a9 9 0 0 1-13.3 7.9L3 21l1.5-4.6A9 9 0 1 1 21 11.5ZM8 10h8m-8 4h5',
+  },
+  {
+    title: 'Desktop controls',
+    detail: 'I use a microphone for live voice on the GPU and a Stream Deck to launch tools.',
+    icon: 'M9 5a3 3 0 1 1 6 0v7a3 3 0 1 1-6 0ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6',
+  },
+  {
+    title: 'Home Assistant',
+    detail: 'When a camera detects a person, the assistant analyses a single frame.',
+    icon: 'M3 10 12 3l9 7v10H3ZM9 20v-6h6v6',
+  },
+];
+const services = [
+  {
+    title: 'llama-swap + llama.cpp',
+    detail: 'One endpoint routes each task to a local model on a 12 GB GPU.',
+    icon: 'M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+  },
+  {
+    title: 'Obsidian → Qdrant',
+    detail: 'A nightly index lets the assistant cite the notes behind an answer.',
+    icon: 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0ZM4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+  },
+  {
+    title: 'n8n and ntfy',
+    detail: 'n8n runs automations. ntfy sends images to my phone. I can snooze alerts by replying.',
+    icon: 'M2 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm14-7a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm0 14a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM8 12h2q2 0 2-2V7q0-2 2-2h2m-6 7q2 0 2 2v3q0 2 2 2h2',
+  },
+];
+---
+<figure class="flow-diagram lab-overview" aria-labelledby="lab-architecture" data-wide>
+  <figcaption id="lab-architecture"><span>Architecture</span>How the lab fits together</figcaption>
+
+  <div class="platform">
+    {[inputs, services].map((nodes, i) => (
+      <>
+        {i === 1 && (
+          <div class="centre">
+            <div class="hub">
+              <svg class="hub-icon" aria-hidden="true" width="34" height="34" viewBox="0 0 32 32">
+                <path d="M16 8v5m-4 5-5 4m13-4 5 4M16 3l12 20H4Z" />
+                <circle cx="16" cy="5" r="3"/><circle cx="5" cy="23" r="3"/>
+                <circle cx="27" cy="23" r="3"/><circle cx="16" cy="16" r="4"/>
+              </svg>
+              <b>Local</b>
+              <strong>Personal agent</strong>
+              <p>I set permissions for each registered tool. Sensitive actions need my approval. Every tool call goes into an audit log.</p>
+            </div>
+            <div class="handoff">Optional hand-off</div>
+          </div>
+        )}
+        <ul class:list={['bank', i === 0 ? 'inputs' : 'services']} aria-label={i === 0 ? 'Inputs to the agent' : 'Services the agent uses'}>
+          {nodes.map(({ title, detail, icon }) => (
+            <li>
+              <div class="node">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d={icon} /></svg>
+                <div><strong>{title}</strong><p>{detail}</p></div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </div>
+
+  <div class="team">
+    <div class="dispatch">
+      <b>Agent team · v2</b>
+      <strong>Paperclip</strong>
+      <p>I can set a goal directly or let the assistant pass a task to the team.</p>
+    </div>
+    <div class="local">
+      <b>2 local agents</b>
+      <p>Research and Customer Support share the assistant’s GPU, using GPT-OSS-20B on demand.</p>
+    </div>
+    <div class="cloud">
+      <b>6 cloud agents</b>
+      <p>Claude handles planning, engineering, marketing, growth metrics and QA. Codex covers security and operations.</p>
+    </div>
+  </div>
+  <div class="review">
+    <b>Code review</b>
+    <ol role="list">
+      <li>Engineering writes and tests code</li>
+      <li>QA reviews independently</li>
+      <li>I approve</li>
+      <li>CEO agent merges the approved commit</li>
+    </ol>
+  </div>
+  <p class="context">
+    Graphify gives Claude Code and Codex a map of the code. I use Tailscale to reach the private dashboard.
+    This was the team in September 2026.
+  </p>
+
+  <p class="context"><strong>Tested separately in v2</strong> I tested a daily WhatsApp briefing and scripts for weekly reports. The move to local reporting was still pending.</p>
+
+  <div class="resources">
+    <div class="rail-title">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+        <path d="M2 5h20v13H2ZM6 18v3h11v-3M9 21v-3m5 3v-3"/>
+        <circle cx="8" cy="11.5" r="3.2"/><circle cx="16" cy="11.5" r="3.2"/>
+      </svg>
+      <strong>One shared GPU</strong>
+      <span>RTX 4070 · 12 GB</span>
+    </div>
+    <div class="allocation">
+      <div>
+        <b>Resident models</b>
+        <p>Qwen3.5-9B handles chat, voice and camera alerts. A 0.6B embedding model indexes my notes.</p>
+      </div>
+      <div>
+        <b>One at a time</b>
+        <p>llama-swap loads GPT-OSS-20B for code and agent tasks or Qwen3-VL-8B for photos and screen reading.</p>
+      </div>
+      <div>
+        <b>Media</b>
+        <p>n8n schedules ComfyUI image jobs around model use. A separate FFmpeg workflow edits and encodes video.</p>
+      </div>
+    </div>
+    <p class="context"><strong>Fallbacks</strong> I kept Qwen3.5-4B for rollback and Qwen3-Coder-30B for code. In v1, I also used Claude Code, Codex and GitHub Copilot for specific coding tasks.</p>
+  </div>
+
+  <div class="pilot">
+    <div>
+      <b>Manual launch · v3</b>
+      <strong>GPU check</strong>
+      <p>The launcher checks free memory and blocks startup if workloads conflict.</p>
+    </div>
+    <div>
+      <b>Isolated pilot</b>
+      <strong>Unsloth Studio</strong>
+      <p>I tested startup and shutdown with separate storage. The pilot stopped there, before training or deployment.</p>
+    </div>
+    <div>
+      <b>Planned</b>
+      <strong>Model evaluation</strong>
+      <p>Test quality and latency on held-out examples before I decide whether to replace a model.</p>
+    </div>
+  </div>
+  <p class="context"><strong>Voice experiment · November 2026</strong> I ran initial checks with the existing models. The next step was to record my own voice and listen back to the responses.</p>
+</figure>
+
+<style>
+  .lab-overview {
+    --wire: #589f93;
+    --blue: #acccff;
+    --gold: #ffd292;
+    --pad: clamp(.9rem, 2cqi, 1.4rem);
+    --run: clamp(2rem, 4cqi, 3.4rem);
+    --grid: 1fr .94fr 1fr;
+    background: #0e1413;
+    margin-block: 1.65rem 2.5rem;
+  }
+  .lab-overview svg {
+    flex: none;
+    stroke: var(--aqua);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lab-overview strong {
+    display: block;
+    font-weight: 550;
+    font-size: 1.08rem;
+    letter-spacing: -.02em;
+    line-height: 1.24;
+  }
+  .lab-overview b, .rail-title span {
+    display: block;
+    font: 500 .78rem/1.4 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--aqua);
+  }
+  .lab-overview p, .review li {
+    font-size: .96rem;
+    line-height: 1.47;
+    text-wrap: pretty;
+  }
+  .lab-overview p { margin-top: .32rem; color: var(--muted); }
+  .lab-overview ul, .lab-overview ol { list-style: none; padding: 0; margin: 0; }
+
+  /* The fan-in and fan-out meet the agent at the middle of the three equal rows. */
+  .platform, .team, .pilot {
+    display: grid;
+    grid-template-columns: var(--grid);
+    gap: var(--run);
+    align-items: center;
+  }
+  .platform { align-items: stretch; }
+  .bank { display: grid; grid-auto-rows: 1fr; }
+  .bank li { display: flex; align-items: center; position: relative; padding-block: .35rem; }
+  .node {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    border: 1px solid #324641;
+    border-radius: .6rem;
+    background: #141e1c;
+    padding: .95rem;
+  }
+  .centre { display: grid; align-items: center; position: relative; }
+  .hub, .dispatch {
+    position: relative;
+    text-align: center;
+    border-radius: .75rem;
+    border: 1px solid #51b9a7;
+    background: #102d27;
+    padding: var(--pad);
+  }
+  .hub { margin-block: 3.25rem; }
+  .hub-icon { margin: 0 auto .5rem; }
+  .hub-icon circle { fill: #102d27; }
+  .hub strong, .dispatch strong { font-size: 1.35rem; margin-block: .4rem; }
+  .handoff {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    padding: .15rem .6rem;
+    color: var(--blue);
+    background: #0e1413;
+    white-space: nowrap;
+    font-size: .91rem;
+  }
+  .team { margin-top: 2.25rem; }
+  .dispatch { grid-column: 2; border-color: #7298c9; background: #122132; }
+  .local { grid-column: 1; grid-row: 1; }
+  .cloud { grid-column: 3; }
+  .dispatch b, .cloud b { color: var(--blue); }
+  .local, .cloud { position: relative; padding: .6rem .9rem; }
+  .hub::after, .dispatch::before {
+    content: "";
+    position: absolute;
+    height: 90%;
+    left: 50%;
+    top: 100%;
+    border-left: 1px dashed var(--blue);
+    z-index: -1;
+  }
+  .dispatch::before {
+    top: -.62rem;
+    left: calc(50% - .3rem);
+    width: .6rem;
+    height: .6rem;
+    border: solid var(--blue);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    z-index: 0;
+  }
+  .lab-overview { isolation: isolate; }
+  .centre { overflow: clip; overflow-clip-margin: 1.25rem; }
+  .dispatch::after {
+    content: "";
+    position: absolute;
+    border-left: 1px dashed var(--blue);
+    bottom: 100%;
+    height: 1.55rem;
+    left: 50%;
+  }
+  @container (min-width: 49rem) {
+    .bank li::before, .bank li:nth-child(2)::after,
+    .local::after, .cloud::after {
+      content: "";
+      position: absolute;
+      width: calc(var(--run) / 2);
+      height: 50%;
+      top: 50%;
+      border-top: 1px solid var(--wire);
+    }
+    .inputs li::before, .local::after { left: 100%; border-right: 1px solid var(--wire); }
+    .services li::before, .cloud::after { right: 100%; border-left: 1px solid var(--wire); }
+    .bank li:first-child::before { height: calc(100% + 1px); }
+    .bank li:last-child::before {
+      top: 0; border-top: none; border-bottom: 1px solid var(--wire);
+    }
+    .inputs li:nth-child(2)::after { left: calc(100% + var(--run) / 2); }
+    .services li:nth-child(2)::after { right: calc(100% + var(--run) / 2); }
+    .cloud::after, .local::after { width: var(--run); height: 0; border-color: var(--blue); }
+    .services .node::before, .hub::before, .local::before, .cloud::before {
+      content: "";
+      position: absolute;
+      left: -.55rem;
+      top: calc(50% - .25rem);
+      width: .5rem; height: .5rem;
+      border: solid var(--aqua);
+      border-width: 2px 2px 0 0;
+      transform: rotate(45deg);
+    }
+    .local::before, .cloud::before { border-color: var(--blue); }
+    .local::before { left: auto; right: -.55rem; transform: rotate(225deg); }
+  }
+  .review {
+    margin-top: 1.3rem;
+    padding: 1rem var(--pad);
+    background: #172420;
+    border-radius: .55rem;
+  }
+  .review ol { display: flex; align-items: center; margin-top: .65rem; gap: 1rem; }
+  .review li { display: flex; align-items: center; gap: 1rem; }
+  .review li + li::before, .pilot > div + div::before {
+    content: "→";
+    color: var(--aqua);
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+  .lab-overview .context { margin-top: .9rem; font-size: .92rem; }
+  .lab-overview .context strong { display: inline; margin-right: .35rem; font-size: inherit; color: #f5f8f7; }
+  .resources { margin-top: 1.5rem; border-block: 1px solid #374b45; padding-block: 1.35rem; }
+  .rail-title { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+  .rail-title strong { font-size: 1.3rem; }
+  .rail-title span { margin-left: auto; }
+  .allocation { display: grid; grid-template-columns: var(--grid); gap: var(--run); margin-top: 1.2rem; }
+  .pilot { align-items: stretch; margin-top: 1.5rem; }
+  .pilot > div { position: relative; padding: 1rem; border: 1px solid #705937; background: #201d17; border-radius: .55rem; }
+  .pilot b { color: var(--gold); margin-bottom: .45rem; }
+  .pilot > div:last-child { border-style: dashed; background: transparent; }
+  .pilot > div + div::before {
+    position: absolute;
+    width: var(--run);
+    right: 100%;
+    text-align: center;
+    color: var(--gold);
+    top: calc(50% - .65rem);
+  }
+  .pilot > div:last-child::before { content: "⇢"; }
+
+  /* On a phone the grouped branches share one vertical rail. */
+  @container (width < 49rem) {
+    .platform, .team, .allocation, .pilot { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .lab-overview .bank { grid-auto-rows: auto; position: relative; padding-left: 1rem; }
+    .bank li::before {
+      content: "";
+      width: .62rem;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      right: 100%;
+      border-left: 1px solid var(--wire);
+      background: linear-gradient(var(--wire), var(--wire)) left center / 100% 1px no-repeat;
+    }
+    .inputs li:first-child::before { top: 50%; height: 50%; background-position: left top; }
+    .inputs li:last-child::before { height: calc(100% + .5rem); background-position: left calc(50% - .25rem); }
+    .services li:first-child::before { top: -.5rem; height: calc(100% + .5rem); background-position: left calc(50% + .25rem); }
+    .services li:last-child::before { height: 50%; background-position: left bottom; }
+    .node { padding: .82rem; }
+    .hub { margin: 0; text-align: left; }
+    .hub-icon { float: right; margin-left: .5rem; }
+    .hub::after, .dispatch::before, .dispatch::after { display: none; }
+    .handoff { display: none; }
+    .team { margin-top: 1.5rem; }
+    .dispatch, .local, .cloud { grid-area: auto; text-align: left; }
+    .dispatch b::before { content: "Optional · "; }
+    .local, .cloud { border-left: 1px solid var(--blue); margin-left: 1rem; padding: 1rem 0 0 1rem; }
+    .review ol { display: grid; gap: .35rem; }
+    .review li { display: block; padding-left: 1.55rem; position: relative; }
+    .review li:first-child::before { content: "•"; color: var(--aqua); }
+    .review li::before { position: absolute; left: 0; }
+    .review li + li::before { content: "↓"; }
+    .rail-title span { margin-left: 0; }
+    .allocation { gap: 1.2rem; }
+    .pilot { gap: 2rem; }
+    .pilot > div + div::before { content: "↓"; top: -1.75rem; right: auto; left: 0; width: 100%; }
+    .pilot > div:last-child::before { content: "⇣"; }
+  }
+</style>

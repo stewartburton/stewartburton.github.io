@@ -4,15 +4,17 @@ import type { LabVersion } from '../lib/lab';
 interface Props {
   versions: LabVersion[];
   /** id of the version being viewed */
-  active: string;
+  active?: string;
 }
 const { versions, active } = Astro.props;
 const current = versions.find((v) => v.isCurrent);
 ---
 
 <nav aria-label="Lab versions" class="mt-8">
-  <div class="flex items-center gap-3">
-    <span class="mono-label">history</span>
+  <div class="flex items-center flex-wrap gap-3">
+    {active ? (
+      <a class="inline-flex items-center min-h-[44px] text-accent hover:underline" href="/lab/">← Lab overview</a>
+    ) : <span class="mono-label">history</span>}
     <span class="mono-meta">
       {current?.data.label} current{versions.length > 1 && `, ${versions.length - 1} archived`}
     </span>
@@ -21,7 +23,7 @@ const current = versions.find((v) => v.isCurrent);
     {versions.map((v) => (
       <li>
         <a
-          href={v.isCurrent ? '/lab/' : v.path}
+          href={v.path}
           aria-current={v.id === active ? 'page' : undefined}
           class:list={[
             'card block p-4 h-full transition-colors',

@@ -1,12 +1,13 @@
 # Lab versions
 
-`/lab/` is a dated history of the home AI lab. Each version is a snapshot, not an edit: an
-old version is never rewritten to match a newer one.
+`/lab/` maps the architecture across the dated engineering snapshots.
+Keep `src/components/LabArchitecture.astro` in sync with the public evidence when adding
+a snapshot. Preserve older versions and distinguish working components, pilots and plans.
 
 | URL | Shows |
 |---|---|
-| `/lab/` | the newest version (highest `version` number), canonical address |
-| `/lab/vN/` | any version by number; archived versions get an archive banner and the date they were replaced |
+| `/lab/` | architecture overview and links to the full history |
+| `/lab/vN/` | each snapshot, including the latest, at its own canonical address |
 
 The version switcher, banner, archive date, canonical link, page title and sitemap entries are all
 derived from the files below. There is no per-version page to copy.

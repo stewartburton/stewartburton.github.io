@@ -45,7 +45,7 @@ const cellClass: Record<string, string> = {
           replaced on {version.archivedOn}.
           {data.archiveNote && ` ${data.archiveNote} `}
           {data.version === 1 && 'The monthly subscription figures below were estimates. The snapshot does not establish actual savings or daily usage. '}
-          <a class="text-accent hover:underline" href="/lab/">Read the current version ({current.data.label})</a>.
+          <a class="text-accent hover:underline" href={current.path}>Read the current version ({current.data.label})</a>.
         </p>
       </aside>
     )}

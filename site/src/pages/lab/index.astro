@@ -1,18 +1,69 @@
 ---
 import Base from '../../layouts/Base.astro';
-import LabVersionPage from '../../components/LabVersionPage.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import LabArchitecture from '../../components/LabArchitecture.astro';
+import LabVersionNav from '../../components/LabVersionNav.astro';
+import DiagramViewer from '../../components/DiagramViewer.astro';
 import { getLabVersions } from '../../lib/lab';
 
-// /lab/ always shows the newest version. Older ones live at /lab/vN/.
 const versions = await getLabVersions();
-const latest = versions[0];
 ---
 
 <Base
-  title={latest.data.title}
-  description={latest.data.description}
+  title="Home AI lab architecture"
+  description="How Stewart Burton built a local assistant, connected it to an eight-agent team and made room for model experiments on one 12 GB GPU."
   current="lab"
   canonical="/lab/"
 >
-  <LabVersionPage version={latest} versions={versions} />
+  <div class="mx-auto max-w-page px-5 sm:px-8 pb-section">
+    <header class="pt-8 md:pt-12">
+      <div class="flex items-center justify-between gap-3">
+        <SectionLabel label="Lab" />
+        <a class="history-link" href="#history">Version history <span aria-hidden="true">↓</span></a>
+      </div>
+      <h1>Inside my <span class="text-accent">home AI lab</span></h1>
+      <p class="intro">
+        My assistant searches my notes, checks camera alerts and runs automations on one workstation.
+        I can hand tasks to a team of eight agents. I decide which code changes get merged.
+      </p>
+    </header>
+
+    <LabArchitecture />
+    <section id="history" aria-labelledby="history-title">
+      <h2 id="history-title" class="text-h2 text-text-primary">How the lab evolved</h2>
+      <p class="mt-3 text-body text-text-body">
+        These snapshots show how I built the local platform, added an agent team and tested a separate model workbench.
+      </p>
+      <LabVersionNav versions={versions} />
+    </section>
+  </div>
+  <DiagramViewer />
 </Base>
+
+<style>
+  h1 {
+    margin: .6rem 0 .9rem;
+    color: #fafafa;
+    font-size: clamp(2.05rem, 4.5vw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .intro {
+    max-width: 79ch;
+    font-size: clamp(1rem, 1.4vw, 1.18rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .history-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .55rem;
+    color: #e5e5e5;
+    font-size: .95rem;
+  }
+  .history-link span, .history-link:hover { color: #5eead4; }
+  #history { padding-top: 1.5rem; scroll-margin-top: 2rem; border-top: 1px solid #323232; }
+</style>
