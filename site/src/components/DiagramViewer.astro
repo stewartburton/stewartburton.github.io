@@ -42,12 +42,13 @@ import '../styles/diagrams.css';
       const cy = (paper.scrollTop + paper.clientHeight / 2) / paper.scrollHeight;
       if (next === undefined) {
         sheet.style.zoom = '1';
-        const layout = drawing ? 1300 : Math.min(830, Math.max(275, width / 1.1));
+        const wide = sheet.querySelector('figure[data-wide]');
+        const layout = drawing ? 1300 : Math.min(wide ? 1100 : 830, Math.max(275, width / 1.1));
         sheet.style.width = layout + 'px';
         const fit = Math.min(width / layout, height / sheet.offsetHeight);
         next = mode === 'fit' ? fit : drawing
           ? Math.max(1.15, width / layout)
-          : Math.min(width / layout, Math.max(1.18, Math.min(1.65, fit)));
+          : Math.min(width / layout, wide ? 1.75 : Math.max(1.18, Math.min(1.65, fit)));
       }
       zoom = Math.min(4, Math.max(.1, next));
       sheet.style.zoom = String(zoom);

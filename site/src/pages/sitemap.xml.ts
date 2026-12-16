@@ -18,9 +18,8 @@ export const GET: APIRoute = async () => {
 
   for (const w of await getCollection('work')) paths.add(`/work/${w.id}/`);
 
-  // /lab/ is the newest version; its /lab/vN/ twin is canonicalised to it, so only archived
-  // versions get their own entry.
-  for (const v of await getLabVersions()) if (!v.isCurrent) paths.add(v.path);
+  // /lab/ is the overview. Every engineering snapshot has a distinct canonical URL.
+  for (const v of await getLabVersions()) paths.add(v.path);
 
   const body = [...paths]
     .sort()

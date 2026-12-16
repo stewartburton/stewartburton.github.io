@@ -13,8 +13,6 @@ export async function getStaticPaths() {
 
 const { version, versions } = Astro.props;
 const { data } = version;
-// The current version is also served at /lab/, which is its canonical address.
-// Archived versions are their own canonical page.
 const title = version.isCurrent ? `${data.title} ${data.label}` : `${data.title} ${data.label} (archived)`;
 const description = version.isCurrent
   ? data.description
@@ -25,7 +23,7 @@ const description = version.isCurrent
   title={title}
   description={description}
   current="lab"
-  canonical={version.isCurrent ? '/lab/' : version.path}
+  canonical={version.path}
 >
   <LabVersionPage version={version} versions={versions} />
 </Base>
