@@ -22,27 +22,27 @@ const groups = [
     label: 'live',
     heading: 'Out in the world.',
     blurb:
-      'On the App Store, on Google Play, or on the open web, with real users and the production hardening that takes a demo to a live app.',
+      'Projects with a public app listing or web interface.',
     items: live,
   },
   {
     key: 'building',
-    label: 'in build',
-    heading: 'Close, not out yet.',
-    blurb: 'In TestFlight, in private pilot, or still being finished. Listed because the work is real, not because it shipped.',
+    label: 'projects',
+    heading: 'Development and archived work',
+    blurb: 'Projects in development and earlier experiments, with the stage of each described separately.',
     items: building,
   },
   {
     key: 'personal',
     label: 'personal',
     heading: 'Built for one user.',
-    blurb: 'Made to scratch my own itch. No store listing, no roadmap, and none of the pretence that there is one.',
+    blurb: 'Tools and experiments I built for my own use.',
     items: personal,
   },
 ];
 
 const description =
-  'Independent products shipped solo - mobile apps, web apps and tools, live on the App Store, Google Play and the open web.';
+  'Independent software projects by Stewart Burton, from published mobile apps to prototypes and personal tools.';
 ---
 
 <Base title="Products" description={description} current="smaller-things">
@@ -53,11 +53,11 @@ const description =
         Independent products and experiments
       </h1>
       <p class="mt-6 max-w-prose text-body-lead text-text-body">
-        I built these apps from the backend through to the mobile and web clients. Each write-up covers a product decision, the engineering behind it and its current status.
+        These are my independent mobile and web projects. Each write-up covers a product decision, the engineering behind it and its current status.
       </p>
       <p class="mt-5 max-w-prose text-body text-text-secondary">
         Enterprise AI and DevOps work lives on <a href="/work" class="text-accent hover:underline">work</a>.
-        The platform most of this gets built on is the
+        For my experiments with models and developer tools, explore the
         <a href="/lab" class="text-accent hover:underline">home AI lab</a>.
       </p>
 
@@ -68,9 +68,9 @@ const description =
           <dd class="mt-2 text-card-body text-text-secondary">App Store, Google Play, open web</dd>
         </div>
         <div class="card p-6">
-          <dt class="mono-label">in build</dt>
+          <dt class="mono-label">projects</dt>
           <dd class="mt-3 text-card-lead text-text-primary">{building.length}</dd>
-          <dd class="mt-2 text-card-body text-text-secondary">TestFlight, private pilot, in progress</dd>
+          Development and archived work
         </div>
         <div class="card p-6">
           <dt class="mono-label">personal</dt>
@@ -134,8 +134,7 @@ const description =
           <span class="mono-label">the other body of work</span>
           <h2 class="mt-3 text-card-lead text-text-primary">Enterprise AI and DevOps</h2>
           <p class="mt-3 text-card-body text-text-secondary max-w-prose">
-            AI code review across hundreds of production repositories, support tooling, and
-            enterprise-scale migration platforms. Governance, scale and rollout.
+            AI code review, local support tools and a migration CLI, with the checks and decisions behind each workflow.
           </p>
         </div>
         <span class="inline-flex items-center gap-2 mt-6 font-mono text-mono-label uppercase tracking-wider text-text-primary group-hover:text-accent transition-colors">

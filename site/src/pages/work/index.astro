@@ -11,17 +11,15 @@ const enterprise = all
 const productCount = all.filter((e) => e.data.category === 'product').length;
 ---
 
-<Base title="Work" current="work">
+<Base title="Work" current="work" omitPersonSchema={enterprise.some((e) => e.data.anonymised)}>
   <section>
     <div class="mx-auto max-w-page px-8 py-section">
       <SectionLabel label="work" />
       <h1 class="mt-6 text-page-h1 text-text-primary max-w-prose">
-        <span class="text-accent">Enterprise AI and DevOps</span>, built inside a production estate.
+        <span class="text-accent">Enterprise AI and DevOps</span>
       </h1>
       <p class="mt-6 max-w-prose text-body text-text-secondary">
-        AI code review across hundreds of repositories, support tooling that lives where engineers
-        already work, and migration platforms built for scale. What this column proves is
-        governance, rollout and the discipline of shipping into someone else's production.
+        I independently designed, built and rolled out OpenAI-powered code review across Azure DevOps and GitHub. These cases explain how I designed the prompts, evaluated findings and kept merge decisions under team control. They also cover incident triage, automated checks, human approval for AI tools, review analytics and documentation grounded in code and tests.
       </p>
       <p class="mt-5 max-w-prose text-body text-text-secondary">
         Explore {productCount} independent projects in
@@ -37,7 +35,7 @@ const productCount = all.filter((e) => e.data.category === 'product').length;
       <div class="flex items-end justify-between gap-6 flex-wrap">
         <div>
           <SectionLabel label="enterprise ai / devops" />
-          <h2 class="mt-4 text-h2 text-text-primary">Built inside the enterprise.</h2>
+          <h2 class="mt-4 text-h2 text-text-primary">Engineering projects</h2>
         </div>
         <span class="font-mono text-mono-label uppercase tracking-wider text-text-tertiary">
           {enterprise.length.toString().padStart(2, '0')} case studies

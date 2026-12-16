@@ -8,13 +8,15 @@ interface Props {
   description?: string;
   /** Canonical path on the site, e.g. /lab/. Omit to emit no canonical link. */
   canonical?: string;
+  omitPersonSchema?: boolean;
   current?: 'home' | 'work' | 'smaller-things' | 'lab' | 'about' | 'services' | 'contact';
 }
 const {
   title,
-  description = 'Applied AI engineer specialising in AI platform engineering, GenAIOps, developer productivity and production AI automation. Cape Town, South Africa.',
+  description = 'Stewart Burton builds agentic systems for code review, incident triage and engineering automation.',
   current,
   canonical,
+  omitPersonSchema = false,
 } = Astro.props;
 const canonicalUrl = canonical ? new URL(canonical, 'https://www.stewart-burton.com').href : undefined;
 const fullTitle =
@@ -28,13 +30,9 @@ const personSchema = {
   name: 'Stewart Burton',
   url: 'https://www.stewart-burton.com',
   email: 'mailto:stewart@stewart-burton.com',
-  jobTitle: 'AI-focused DevOps Engineer',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'BET Software',
-  },
+  jobTitle: 'Intermediate DevOps Engineer',
   description:
-    'Applied AI engineer specialising in AI platform engineering, GenAIOps, developer productivity and production AI automation. Officially an Intermediate DevOps Engineer at BET Software, with recent work centred on AI-focused engineering.',
+    'Applied AI engineering, developer tools and platform automation, grounded in software quality and DevOps.',
   knowsAbout: [
     'Applied AI',
     'AI Platform Engineering',
@@ -95,7 +93,7 @@ const personSchema = {
       rel="stylesheet"
     />
     <title>{fullTitle}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    {!omitPersonSchema && <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />}
   </head>
   <body class="bg-bg-primary text-text-body antialiased">
     <a class="skip" href="#main">Skip to content</a>

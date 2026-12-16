@@ -20,7 +20,7 @@ Applied AI engineer focused on **`AI platform enablement`**, developer productiv
 
 Source for **[stewart-burton.com](https://www.stewart-burton.com)** - personal portfolio and recruiter-facing materials. Built as an Astro static site, deployed to GitHub Pages on every push to `main`. Custom domain via CNAME in `site/public/`.
 
-The repo also holds the multi-page CV and the single-page recruiter handout - both are pure HTML rendered to PDF via headless Chrome, fully reproducible.
+The repo also holds the multi-page CV and the single-page recruiter handout - both have editable HTML sources and reviewed PDF files.
 
 ---
 
@@ -33,7 +33,7 @@ The repo also holds the multi-page CV and the single-page recruiter handout - bo
 | Independent products | [`/smaller-things`](https://www.stewart-burton.com/smaller-things) <sub>· grouped live / in build / personal</sub> |
 | Home AI lab | [`/lab`](https://www.stewart-burton.com/lab) <sub>· the platform underneath</sub> |
 | Certifications | [`/certifications`](https://www.stewart-burton.com/certifications) <sub>· inline PDF modal viewer</sub> |
-| CV (4-page) | [`/resume/...Resume.pdf`](https://www.stewart-burton.com/resume/Stewart_Burton_AI_DevOps_Engineer_Resume.pdf) |
+| CV (2-page) | [`/resume/...Resume.pdf`](https://www.stewart-burton.com/resume/Stewart_Burton_AI_DevOps_Engineer_Resume.pdf) |
 | One-pager | [`/resume/...Profile.pdf`](https://www.stewart-burton.com/resume/Stewart_Burton_AI_DevOps_Engineer_Profile.pdf) |
 
 ---
@@ -117,26 +117,14 @@ npm run preview      # serve the build
 
 ---
 
-##### `›` REGENERATE PDFs
+##### `›` REVIEW AND VERIFY PDFs
 
-Both the CV and the one-pager are pure HTML, rendered to PDF via headless Chrome.
+The two-page CV and one-page profile are reviewed as PDF files alongside their HTML sources. The website serves the checked-in copies under `site/public/resume/`. A fresh print can change the PDF bytes even when the page looks the same.
 
-```bash
-# CV - multi-page A4
-"/c/Program Files/Google/Chrome/Application/chrome.exe" \
-  --headless=new --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="resume/Stewart_Burton_AI_DevOps_Engineer_Resume.pdf" \
-  "file:///$(pwd)/resume/source/resume.html"
-
-# One-pager - single A4, no print headers / no margins
-"/c/Program Files/Google/Chrome/Application/chrome.exe" \
-  --headless=new --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="assets/onepager/Stewart_Burton_AI_DevOps_Engineer_Profile.pdf" \
-  --print-to-pdf-no-header --no-margins \
-  "file:///$(pwd)/assets/onepager/onepager.html"
-```
-
-After regenerating, copy the PDFs into `site/public/resume/` so the live site serves the latest.
+1. For an intentional revision, export the edited source to a separate review directory. Review the rendered pages, text order and links before replacing any release files.
+2. After approval, use the exact reviewed PDF in its source directory and in `site/public/resume/`. Keep the existing filenames.
+3. Update the reviewed SHA-256 values in `.github/actions/verify-recruiter-pdfs/verify.py` for the files that changed. Hash HTML with LF line endings. Hash images and PDFs as raw bytes. Coordinate any downstream checks that pin the CV by size and digest.
+4. Build the site, then run `python .github/actions/verify-recruiter-pdfs/verify.py` from the repository root with the version of pypdf specified in the action. The validation and Pages workflows check the same inputs and built files before release. Neither workflow generates or commits PDFs.
 
 ---
 

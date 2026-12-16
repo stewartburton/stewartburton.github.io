@@ -43,6 +43,7 @@ const cellClass: Record<string, string> = {
           This is the lab as it was described on {data.asOf}, kept as a historical record and
           replaced on {version.archivedOn}.
           {data.archiveNote && ` ${data.archiveNote} `}
+          {data.version === 1 && 'The monthly subscription figures below were estimates. The snapshot does not establish actual savings or daily usage. '}
           <a class="text-accent hover:underline" href="/lab/">Read the current version ({current.data.label})</a>.
         </p>
       </aside>

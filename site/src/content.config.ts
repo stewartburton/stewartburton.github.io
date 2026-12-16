@@ -12,6 +12,7 @@ const work = defineCollection({
     summary: z.string(),
     stack: z.array(z.string()),
     role: z.string().optional(),
+    anonymised: z.boolean().optional(),
     liveUrl: z.string().url().nullable().optional(),
     repoUrl: z.string().url().nullable().optional(),
     why: z.string(),

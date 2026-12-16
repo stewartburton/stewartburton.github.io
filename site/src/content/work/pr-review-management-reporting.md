@@ -1,53 +1,41 @@
 ---
-title: "PR review management reporting"
+title: "Engineering analytics and AI review reporting"
 category: "enterprise"
-status: "Live in production"
+status: "Engineering analytics"
 order: 8
-role: "Designer and builder"
-summary: "A reporting layer for AI PR review rollout - central metrics store, organisation inventory scans, adoption status, and self-service Grafana dashboards on OpenShift - turning per-pipeline-run telemetry into a governance picture leaders can act on."
-stack: ["Python", "Azure DevOps APIs", "GitHub APIs", "OpenAI API", "Grafana", "OpenShift", "GitHub Models API", "Metrics pipelines", "ArgoCD"]
+role: "Grafana deployment, dashboard and data pipeline design"
+summary: "I deployed and configured Grafana on OpenShift and built dashboards for AI code review. A separate weekly collector writes to PostgreSQL. I corrected inflated counts in the review runner and in historical reporting without changing the original records."
+stack: ["PostgreSQL", "Grafana", "Python", "OpenShift", "Azure DevOps", "GitHub"]
+anonymised: true
 liveUrl: null
 repoUrl: null
-why: "Technical proof that AI review works isn't enough. Leaders sign off on adoption, cost, and risk - not on how the model classifies severity. This is the layer that converts engineering telemetry into the evidence model that gets the rollout funded."
+why: "The team can investigate changes in review activity, severity and cost without treating repeated comments as new findings. The original records remain available for audit."
 ---
 
-## The problem
+<figure class="case-flow" aria-labelledby="flow-title">
+  <figcaption id="flow-title"><span>Data quality</span>Counting distinct review findings</figcaption>
+  <ol role="list">
+    <li><strong>Prevent repeat comments</strong><span>Suppress repeated findings in the review runner before collection.</span></li>
+    <li><strong>Collect overlapping periods</strong><span>Revisit recent runs each week and update matching PostgreSQL records.</span></li>
+    <li><strong>Correct historical counts</strong><span>Use a SQL view to count distinct findings and retain the raw history.</span></li>
+    <li><strong>Query the results</strong><span>Grafana runs in a pod on OpenShift with read-only access to PostgreSQL reporting data. A separate sync updates dashboard definitions.</span></li>
+  </ol>
+</figure>
 
-The AI PR review systems generated useful per-run data: token counts, finding distribution, costs, repository identifiers. But that data lived in pipeline artifacts, scattered across hundreds of repositories. There was no consolidated picture of which repos were onboarded, what the rollout was costing, where adoption was trending, and what risks the rollout was actually catching. Without that picture, sign-off on continued investment was hard.
+## Why the numbers were inflated
 
-## The approach
+A review could repeat a finding on a later run. Counting each comment made the dashboard overstate how many distinct findings engineers needed to investigate. I changed the review runner to suppress repeats before collection. For existing records, I built a SQL view that deduplicates findings without rewriting the audit trail.
 
-Build a thin reporting layer on top of the pipelines. Every review run already wrote a metrics artifact; now those artifacts get collected centrally. Add an organisation inventory scanner so the rollout list is always derived from real repository state, not a stale spreadsheet. Generate weekly and on-demand summaries in a format leadership can actually read. The consolidated picture is served through Grafana dashboards on OpenShift, delivered via GitOps so the reporting surface can evolve as quickly as the questions leadership asks.
+## Designing the collection pipeline
 
-## How it works
+I designed and built a weekly Python collector with an overlapping lookback period. It inserts new runs into PostgreSQL and updates matching runs, so collecting the same period again does not create extra run records. I kept those writes separate from the read-only queries that feed the dashboards.
 
-```mermaid
-flowchart LR
-    Runs["Review Pipeline Runs"] --> Artifacts["Usage + Metrics Artifacts"]
-    Artifacts --> Collector["Metrics Collector"]
-    Inventory["Org Inventory Scanner"] --> Collector
-    Collector --> Store["Central Metrics Store"]
-    Store --> Reports["Summary Reports"]
-    Store --> Grafana["Grafana on OpenShift: Azure DevOps + GitHub Review Dashboards"]
-    Git["Code + Dashboard Definitions (Git)"] --> ArgoCD["ArgoCD (GitOps)"] --> Grafana
-    Reports --> Leaders["Management / InfoSec / DevOps Leads"]
-    Grafana --> Leaders
-```
+## Updating dashboards
 
-## What I built
+I configured Grafana to run in a pod on OpenShift. The Grafana Operator reconciles dashboard and data source definitions, so I could apply changes with a sync instead of editing panels by hand. The sync updates configuration independently of the weekly collection of review data.
 
-- **Per-run usage artifacts.** Token count, model used, finding distribution, repository and PR identifiers (sanitised), pipeline run ID. Standard schema across both Azure DevOps and GitHub Copilot review systems.
-- **Central metrics collector.** Pulls artifacts from across the org into a single branch-backed store with a stable schema.
-- **Org inventory scanner.** Scans the source-control estate and tags each repository with its rollout state - onboarded, advisory, enforced, opted-out, archived.
-- **Rollout status exports.** Generated weekly. Adoption count, cost trend, finding distribution, top repositories by review volume.
-- **Leadership summaries.** Pre-formatted briefs and presentation-ready material. Same source data, different audience.
-- **Grafana dashboards on OpenShift, delivered via GitOps.** The metrics store is surfaced through two Grafana dashboards running on OpenShift: one covering AI PR reviews on Azure DevOps (review volume, comments, usage and cost) and one covering AI PR reviews on GitHub (review volume and comments). ArgoCD watches the repository, so any change to the collector code or dashboard definitions is detected and deployed automatically - when leadership requests a new metric or view, the change ships on commit and appears on the next dashboard refresh, with no manual deployment step.
-- **Threshold monitoring on the rollout signals.** The dashboards track cost drift (reported in both USD and ZAR), adoption stalls, and unusual finding spikes, so deviations surface as they happen rather than at the next reporting cycle. Alert rules live in the repository and ship through the same ArgoCD pipeline as everything else.
+## Interpreting the dashboards
 
-## Outcome
+Engineering leads can compare review activity across Azure DevOps and GitHub and inspect Azure DevOps token usage, cost and severity. The two platforms retain their own merge policies.
 
-The reporting cadence dropped from "manual one-day exercise per cycle" to "scripted in minutes." The conversation in leadership reviews shifted from "is the AI review actually being used?" to "do we want to expand the rollout to the next set of repositories?" - which is the conversation worth having. Because delivery is GitOps-driven, requested metrics and dashboard changes reach management without deployment ceremony: commit the change, ArgoCD syncs it, and a dashboard refresh shows the new view.
-
-## What I'd do next
-
-Correlate review findings with post-merge outcomes - defect rates, rework, incident links - to quantify what the AI reviews actually prevent. The adoption and cost picture is already live on the dashboards; tying findings to downstream outcomes would turn it into impact evidence: not just "the reviews are used and affordable" but "here is what they caught before it shipped."
+I kept incidents and response sessions separate. They measure different events, and a trend in either one cannot establish the effect of AI review.

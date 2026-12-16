@@ -27,16 +27,16 @@ const prEndorsement = endorsements['ai-pr-reviews-azure-devops'];
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] items-start">
         <div class="max-w-prose body-prose text-body-lead text-text-body">
         <p>
-          I'm based in Cape Town, with a career that runs from software quality engineering through DevOps and platform work into the applied AI engineering I focus on now. The arc is intentional: I came up as a senior software quality analyst, learning how production systems actually break, before moving deeper into DevOps - pipelines, container platforms, Kafka, observability, and the operational machinery that keeps services live.
+          I’m based in Cape Town. I moved from software quality and test automation into DevOps, where I worked on build pipelines, container platforms and observability. Today I focus on applied AI for engineering teams.
         </p>
         <p>
-          The last two years I've put that foundation to work building the AI layer for engineering teams at scale - pull request review automation across hundreds of production repositories, support tooling that lives where engineers already work, and a metrics layer that gives leadership a real picture of adoption and cost. The throughline is taking AI from "interesting demo" to "load-bearing infrastructure" without breaking governance.
+          I independently designed, built and rolled out OpenAI-powered code review across Azure DevOps and GitHub. I wrote prompts that translate company engineering standards into review criteria and refined reusable requirements in <code>SKILL.md</code>. In Azure DevOps, I kept the decision to block a merge in the pipeline so each team could set its own rules.
         </p>
         <p>
-          Outside the day job I ship consumer AI products solo: <a href="https://powermeter.app" rel="noopener">PowerMeter</a>, <a href="https://shotkit.stewartb.workers.dev" rel="noopener">ShotKit</a>, <a href="https://fettle.tools" rel="noopener">Fettle</a> (live on iOS and Android, with photo-based tool identification and AI answers based on your own inventory), <a href="https://apps.apple.com/za/app/izwi/id6761016017" rel="noopener">izwi</a>. End-to-end ownership - edge architecture, frontend, mobile, store deployment. Real users and real production constraints - the kind of hardening that takes a demo to a live app.
+          My independent projects include <a href="https://powermeter.app" rel="noopener">PowerMeter</a>, <a href="https://shotkit.stewartb.workers.dev" rel="noopener">ShotKit</a>, <a href="https://fettle.tools" rel="noopener">Fettle</a> (live on iOS and Android, with photo-based tool identification and AI answers based on your own inventory) and <a href="https://apps.apple.com/za/app/izwi/id6761016017" rel="noopener">Izwi</a>. This work covers mobile clients, backend APIs and store releases.
         </p>
         <p>
-          The career arc is the story behind the work: <a href="https://www.linkedin.com/in/stewart-burton/" rel="me noopener">full history on LinkedIn</a>. The QA and DevOps fundamentals are why the AI work runs in production, not just in demos.
+          My <a href="https://www.linkedin.com/in/stewart-burton/" rel="me noopener">LinkedIn profile</a> covers my earlier roles in software quality and test automation.
         </p>
         </div>
         <img
@@ -57,7 +57,7 @@ const prEndorsement = endorsements['ai-pr-reviews-azure-devops'];
     <div class="mx-auto max-w-page px-8 py-section grid md:grid-cols-[200px_1fr] gap-x-10 gap-y-6">
       <SectionLabel label="current role" />
       <div class="card-elevated p-8 max-w-prose">
-        <h2 class="text-card-lead text-text-primary">AI-focused DevOps engineer at BET Software</h2>
+        <h2 class="text-card-lead text-text-primary">Applied AI work at BET Software</h2>
         <div class="mt-5 space-y-2">
           <p class="text-body text-text-body">
             <span class="font-mono text-mono-meta uppercase tracking-wide text-text-secondary">official title</span><br />
@@ -73,9 +73,9 @@ const prEndorsement = endorsements['ai-pr-reviews-azure-devops'];
           <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> GitHub and Azure DevOps integration</li>
           <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> Developer productivity tooling</li>
           <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> CI/CD automation and platform enablement</li>
-          <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> Agentic workflow automation - event triggers, scheduled runs and iterative agent loops</li>
-          <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> AI coding agent enablement - authoring portable agent skills (SKILL.md) used across OpenAI Codex, Claude and GitHub Copilot, plus repo-level agent guidance (AGENTS.md, copilot-instructions.md)</li>
-          <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> Secure, measurable AI adoption inside engineering teams</li>
+          <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> Agentic workflows for code review and incident triage</li>
+          <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> Reusable skills and repository instructions for coding agents</li>
+          <li class="flex gap-3"><span class="text-accent" aria-hidden="true">↳</span> Review cost tracking and team controls for merge checks</li>
         </ul>
       </div>
     </div>
@@ -102,7 +102,7 @@ const prEndorsement = endorsements['ai-pr-reviews-azure-devops'];
       <SectionLabel label="speaking" />
       <div class="max-w-prose body-prose text-body-lead text-text-body">
         <p>
-          In early 2026 I delivered a masterclass on system resilience for BET Software's published masterclass series. The talk covered incident response, observability, eliminating single points of failure, and using AI to manage incidents calmly under pressure - the operational philosophy underneath most of the tooling featured on this site.
+          I delivered an episode of the BET Masterclass series on system resilience. I discussed incident response, observability and how engineers can use AI while investigating a problem.
         </p>
         <div class="mt-8">
           <SpeakingEmbed talk={speaking[0]} />
@@ -121,13 +121,13 @@ const prEndorsement = endorsements['ai-pr-reviews-azure-devops'];
           <span class="text-accent">Sustainable engineering.</span> I optimise for reducing the work, not the headcount. Automation that compounds over years beats automation that ships once and rots. Tools that the rest of the team can read, run, and modify are better than tools only the author can run.
         </p>
         <p>
-          <span class="text-accent">Specific over general.</span> "Hundreds of production repositories" beats "large enterprise estate." Recruiters and engineers both reward concrete claims; the people who don't already know how to ask for them aren't the ones I want to be working with.
+          <span class="text-accent">Evidence first.</span> When I talk about AI review, I distinguish what the reviewer flagged, what the team acted on and what we can actually measure.
         </p>
         <p>
-          <span class="text-accent">Outcome before mechanism.</span> The first paragraph of any work I'm proud of names the result. The second one explains how. Putting it the other way around is how documentation becomes unread.
+          <span class="text-accent">Start with the problem.</span> I want an engineer to understand which decision a tool helps them make before they have to learn how it works.
         </p>
         <p>
-          <span class="text-accent">Honest about limits.</span> When the model's wrong, the UI says so. When the migration doesn't translate, the tool flags it. When the side project is a null result, the writeup is about what you can learn from a null result. The opposite - over-claiming - is what makes AI work feel sketchy. It doesn't have to.
+          <span class="text-accent">Be clear about limits.</span> A schema can validate the shape of a model response. It takes an engineer to judge whether the finding is useful.
         </p>
       </div>
     </div>
@@ -140,7 +140,7 @@ const prEndorsement = endorsements['ai-pr-reviews-azure-devops'];
       <SectionLabel label="availability" />
       <div class="max-w-prose">
         <p class="text-body-lead text-text-body">
-          Cape Town, South Africa. Open to permanent roles in SA, hybrid, or fully remote. UK / Europe timezone-friendly with a British passport.
+          Cape Town · Hybrid or remote<br />Open to permanent Applied AI Engineer, AI Platform Engineer and AI Solutions Engineer roles, with a focus on agentic systems.
         </p>
         <div class="mt-10 flex flex-wrap gap-x-6 gap-y-3">
           <a href="/resume/Stewart_Burton_AI_DevOps_Engineer_Resume.pdf" target="_blank" rel="noopener" class="font-mono text-mono-label uppercase tracking-wider text-text-primary hover:text-accent transition-colors inline-flex items-center gap-2">

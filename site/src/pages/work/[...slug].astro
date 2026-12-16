@@ -54,7 +54,13 @@ const breadcrumbRoot = isProduct
 const breadcrumbSection = isProduct ? 'Shipped solo' : 'Enterprise AI/DevOps';
 ---
 
-<Base title={data.title} description={data.summary} current={isProduct ? 'smaller-things' : 'work'}>
+<Base
+  title={data.title}
+  description={data.summary}
+  current={isProduct ? 'smaller-things' : 'work'}
+  canonical={data.anonymised ? '/work/' + entry.id + '/' : undefined}
+  omitPersonSchema={data.anonymised || next?.data.anonymised}
+>
   <article class="case">
     <!-- Breadcrumb -->
     <div class="mx-auto max-w-page px-5 md:px-8 pt-6 md:pt-10">
@@ -195,6 +201,42 @@ const breadcrumbSection = isProduct ? 'Shipped solo' : 'Enterprise AI/DevOps';
   .case .body-prose > :global(ol) { padding-left: 1.3rem; list-style: decimal; }
   .case .body-prose > :global(ul > li), .case .body-prose > :global(ol > li) { margin-block: .75rem; }
   .case .body-prose :global(pre) { max-width: 100%; overflow-x: auto; padding: .8rem; }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow)) {
+    margin: 0 0 2rem; padding: 1.25rem; background: #111615;
+    border: 1px solid #34423f; border-radius: .8rem;
+  }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) figcaption) {
+    color: #fafafa; font-size: 1.45rem; line-height: 1.25; font-weight: 500; letter-spacing: -.03em;
+  }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) figcaption span) {
+    display: block; color: #5eead4; font: 500 .8rem/1.5 monospace;
+    text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem;
+  }
+  .case .body-prose :global(.catalogue-lanes) {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem; margin-top: 1.15rem;
+  }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) .catalogue-lanes > div > strong) {
+    border-top: 1px solid #34423f; padding-top: .9rem; color: #5eead4; font-size: 1.15rem;
+  }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) ol) {
+    counter-reset: step; list-style: none; padding: 0; margin: .9rem 0 0;
+  }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) li) {
+    position: relative; padding: 0 0 .9rem 3rem; counter-increment: step;
+  }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) li:last-child) { padding-bottom: 0; }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) li::before) {
+    content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid #5eead4;
+    display: grid; place-items: center; color: #5eead4; font: 500 .94rem monospace;
+  }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) li:not(:last-child)::after) {
+    content: ''; position: absolute; left: 1.07rem; width: 2px; top: 2.5rem; bottom: .3rem; background: #39756a;
+  }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) li:last-child::before) { background: #5eead4; color: #071d19; }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) strong) { display: block; color: #fafafa; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+  .case .body-prose :global(:is(.catalogue-flow, .case-flow) li span) { display: block; margin-top: .15rem; color: #c1ccca; font-size: 1rem; line-height: 1.4; }
   @media (max-width: 767px) {
     .case-meta > div {
       background: transparent;
